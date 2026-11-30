@@ -10,6 +10,8 @@ namespace TaskManagement.Api.Interfaces
         Task<TaskDto> CreateAsync(CreateTaskDto createTaskDto, CancellationToken cancellationToken = default);
         Task<TaskDto?> UpdateAsync(int id, UpdateTaskDto updateTaskDto, CancellationToken cancellationToken = default);
         Task<bool> DeleteAsync(int id,CancellationToken cancellationToken = default);
+        Task<string> LinqQueryExp();
+        Task<object?> BasicQueryExp();
     }
 }
 /*

@@ -233,5 +233,70 @@ namespace TaskManagement.Api.Services
 
             _logger.LogInformation("TASK CACHE INVALIDATED: Memory + Output");
         }
+
+        public async Task<string> LinqQueryExp()
+        {
+            //IQueryable<TaskModel> query = _context.Tasks;//Sorgu oluşturuldu. SQL çalışmadı.
+            //query = query.Where(x => x.Id > 1);//Sorguya ilk koşul eklendi. SQL çalışmadı.
+            //query = query.Where(x => x.UserId == 1);//Sorguya ikinci koşul eklendi. SQL çalışmadı.
+            //var tasks = await query.ToListAsync(); //Sorgu SQL Server'a gönderildi.
+            /*
+             Oluşan yaklaşık SQL:
+                SELECT *
+                FROM Tasks
+                WHERE Id > 1 AND UserId = 1
+             */
+
+
+            //yeni örnek
+            int? userId = 1;
+            IQueryable<TaskModel> query = _context.Tasks;
+
+            if (userId.HasValue)
+            {
+                query = query.Where(x => x.UserId ==userId.Value);
+            }
+
+            var tasks = await query.ToListAsync(); //Sorgu SQL Server'a gönderildi.
+
+
+            return $"Toplam görev sayısı: {tasks.Count}";
+        }
+
+        public async Task<object?> BasicQueryExp()
+        {
+            // Ortak sorguyu oluşturuyoruz.
+            IQueryable<TaskModel> query = _context.Tasks
+                .Where(x => !x.IsDeleted);
+
+            // Tamamlanmış görevleri getiriyoruz.
+            var completedTasks = await query
+                .Where(x => x.IsCompleted)
+                .ToListAsync();
+
+            // Tamamlanmış görev var mı?
+            var hasCompletedTask = await query
+                .AnyAsync(x => x.IsCompleted);
+
+            // Toplam görev sayısı.
+            var totalCount = await query.CountAsync();
+
+            // Tamamlanmış görev sayısı.
+            var completedCount = await query
+                .CountAsync(x => x.IsCompleted);
+
+            // ID değeri 1 olan görevi getir.
+            var firstTask = await query
+                .FirstOrDefaultAsync(x => x.Id == 1);
+
+            return new
+            {
+                CompletedTasks = completedTasks,
+                HasCompletedTask = hasCompletedTask,
+                TotalCount = totalCount,
+                CompletedCount = completedCount,
+                FirstTask = firstTask
+            };
+        }
     }
 }

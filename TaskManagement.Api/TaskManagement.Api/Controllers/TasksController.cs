@@ -197,5 +197,19 @@ namespace TaskManagement.Api.Controllers
             };
             return Ok(data);
         }
+
+        [HttpGet("linq-query-exp")]
+        public async Task<IActionResult> LinqExample()
+        {
+            var result = await _taskServices.LinqQueryExp();
+            return Ok(result);
+        }
+
+        [HttpGet("basic-query-example")]
+        public async Task<IActionResult> BasicQueryExample()
+        {
+            var result = await _taskServices.BasicQueryExp();
+            return Ok(result);
+        }
     }
 }
