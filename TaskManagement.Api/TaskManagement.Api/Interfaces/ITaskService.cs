@@ -12,6 +12,8 @@ namespace TaskManagement.Api.Interfaces
         Task<bool> DeleteAsync(int id,CancellationToken cancellationToken = default);
         Task<string> LinqQueryExp();
         Task<object?> BasicQueryExp();
+        Task<List<TaskDto>> ProjectionExp();
+        Task<List<TaskDto>> FilteringSortingExp( TaskFilterQuery filter);
     }
 }
 /*

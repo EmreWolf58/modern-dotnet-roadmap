@@ -11,6 +11,7 @@ using Microsoft.Extensions.Caching.Memory;
 using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.EntityFrameworkCore;
 using TaskManagement.Api.Data;
+using AutoMapper.QueryableExtensions;
 
 namespace TaskManagement.Api.Services
 {
@@ -297,6 +298,67 @@ namespace TaskManagement.Api.Services
                 CompletedCount = completedCount,
                 FirstTask = firstTask
             };
+        }
+
+        public async Task<List<TaskDto>> ProjectionExp()
+        {
+            //tek bir property seçmek için Select kullanılır. Bu örnekte sadece Title propertysi seçildi.
+            //var tasks = await _context.Tasks
+            //    .Select(x => x.Title)
+            //    .ToListAsync();
+
+            //birden fazla property seçmek için Select kullanılır.
+            var tasks = await _context.Tasks
+                .Where(x => !x.IsDeleted)
+                .ProjectTo<TaskDto>(_mapper.ConfigurationProvider)
+                .ToListAsync();
+
+            return tasks;
+        }
+
+        public async Task<List<TaskDto>> FilteringSortingExp( TaskFilterQuery filter)
+        {
+            //var tasks = await _context.Tasks
+            //    .Where(x => !x.IsDeleted)
+            //    .Where(x => x.IsCompleted)
+            //    .Where(x => x.Title.Contains("ASP.NET")) //Bir görev başlığının içerisinde belirli bir kelimenin bulunup bulunmadığını kontrol edebiliriz. (sql de like gibi)
+            //    .ProjectTo<TaskDto>(_mapper.ConfigurationProvider)
+            //    .ToListAsync();
+
+            ////.Where(x => x.Title.StartsWith("Learn")) // ile başlayanları getirir.
+            ////.Where(x => x.Title.EndsWith("Core")) // ile bitenleri getirir.
+            
+
+            //burdada dinamik filtreleme yapabiliriz. IQueryable ile
+
+            IQueryable<TaskModel> query = _context.Tasks;
+            query = query.Where(x => !x.IsDeleted);
+
+            if (!string.IsNullOrWhiteSpace(filter.Search))
+            {
+                query = query.Where(x => x.Title.Contains(filter.Search) || x.Description.Contains(filter.Search));
+            }
+
+            if (filter.Completed.HasValue)
+            {
+                query = query.Where(x => x.UserId == filter.UserId.GetValueOrDefault());
+            }
+
+            //dinamik sıralama
+            query = filter.SortBy.ToLowerInvariant() switch
+            {
+                "title" => filter.Descending ? query.OrderByDescending(x => x.Title) : query.OrderBy(x => x.Title),
+                "createddate" => filter.Descending ? query.OrderByDescending(x => x.CreatedDate) : query.OrderBy(x => x.CreatedDate),
+                "id" => filter.Descending ? query.OrderByDescending(x => x.Id) : query.OrderBy(x => x.Id),
+                _ => query.OrderBy(x => x.Id)
+            };
+
+
+            var tasks = await query
+                .ProjectTo<TaskDto>(_mapper.ConfigurationProvider)
+                .ToListAsync();
+
+            return tasks;
         }
     }
 }

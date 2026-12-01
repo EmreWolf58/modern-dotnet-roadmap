@@ -211,5 +211,18 @@ namespace TaskManagement.Api.Controllers
             var result = await _taskServices.BasicQueryExp();
             return Ok(result);
         }
+
+        [HttpGet("projection-example")]
+        public async Task<IActionResult> ProjectionExample()
+        {
+            var result = await _taskServices.ProjectionExp();
+            return Ok(result);
+        }
+
+        public async Task<IActionResult> FilteringSortingExample([FromQuery] TaskFilterQuery filter)
+        {
+            var result = await _taskServices.FilteringSortingExp(filter);
+            return Ok(result);
+        }
     }
 }
