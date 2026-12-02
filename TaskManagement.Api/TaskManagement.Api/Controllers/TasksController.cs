@@ -224,5 +224,12 @@ namespace TaskManagement.Api.Controllers
             var result = await _taskServices.FilteringSortingExp(filter);
             return Ok(result);
         }
+
+        [HttpGet("pagination-example")]
+        public async Task<IActionResult> PaginationExample([FromQuery] TaskFilterQuery filter)
+        {
+            var result = await _taskServices.PaginationExp(filter);
+            return Ok(result);
+        }
     }
 }

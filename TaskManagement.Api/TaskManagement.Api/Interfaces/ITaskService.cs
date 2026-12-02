@@ -14,6 +14,7 @@ namespace TaskManagement.Api.Interfaces
         Task<object?> BasicQueryExp();
         Task<List<TaskDto>> ProjectionExp();
         Task<List<TaskDto>> FilteringSortingExp( TaskFilterQuery filter);
+        Task<PagedResponse<TaskDto>> PaginationExp(TaskFilterQuery filter);
     }
 }
 /*

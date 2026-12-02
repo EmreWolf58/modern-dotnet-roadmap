@@ -360,5 +360,66 @@ namespace TaskManagement.Api.Services
 
             return tasks;
         }
+
+        public async Task<PagedResponse<TaskDto>> PaginationExp(TaskFilterQuery filter)
+        {
+            // 1. Pagination parametrelerini kontrol et.
+            int page = Math.Clamp(filter.Page, 1,1000000);
+            int pageSize = Math.Clamp(filter.PageSize, 1, 100);
+
+            // 2. Temel sorguyu oluştur.
+            //Toplam kayıt sayısını almak için CountAsync kullanıcaz.
+            IQueryable<TaskModel> query = _context.Tasks.Where(x => !x.IsDeleted);
+
+            // 3. Filtering
+            if (!string.IsNullOrWhiteSpace(filter.Search))
+            {
+                query = query.Where(x => x.Title.Contains(filter.Search) || x.Description.Contains(filter.Search));
+            }
+            if (filter.Completed.HasValue)
+            {
+                query = query.Where(x => x.IsCompleted == filter.Completed.Value);
+            }
+            if (filter.UserId.HasValue)
+            {
+                query = query.Where(x => x.UserId == filter.UserId.GetValueOrDefault());
+            }
+
+            // 4. Filtreye uygun toplam kayıt sayısı.
+            var totalCount = await query.CountAsync();
+
+            //5.sorting
+            query = filter.SortBy?.ToLowerInvariant() switch
+            {
+                "title" =>filter.Descending ? query.OrderByDescending(x => x.Title).ThenBy(x => x.Id): query.OrderBy(x => x.Title).ThenBy(x => x.Id),
+                "createddate"=> filter.Descending ? query.OrderByDescending(x => x.CreatedDate).ThenBy(x => x.Id) : query.OrderBy(x => x.CreatedDate).ThenBy(x => x.Id),
+                "id" => filter.Descending ? query.OrderByDescending(x => x.Id) : query.OrderBy(x => x.Id),
+                _ => query.OrderBy(x => x.Id)
+            };
+
+            // 6. Pagination + DTO Projection
+            var tasks = await _context.Tasks
+                .Where(x => !x.IsDeleted)
+                .OrderBy(x => x.Id)
+                .Skip((page - 1) * pageSize)//ilk 3 kaydı atla demek bu
+                .Take(pageSize)//sorgudan en fazla kaç kayıt getirileceğini belirler.
+                .ProjectTo<TaskDto>(_mapper.ConfigurationProvider)
+                .ToListAsync();
+
+
+            // 7. Toplam sayfa sayısı.
+            var totalPAges = (int)Math.Ceiling(totalCount / (double)pageSize);
+
+
+            // 8. Response
+            return new PagedResponse<TaskDto>
+            {
+                Page = page,
+                PageSize = pageSize,
+                TotalCount = totalCount,
+                TotalPages = totalPAges,
+                Items = tasks
+            };
+        }
     }
 }
