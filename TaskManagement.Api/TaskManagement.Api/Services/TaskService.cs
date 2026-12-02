@@ -421,5 +421,18 @@ namespace TaskManagement.Api.Services
                 Items = tasks
             };
         }
+
+        public async Task ChangeTrackerExp()
+        {
+            var task = await _context.Tasks.FirstOrDefaultAsync(x => x.Id == 1);
+
+            if (task == null)
+            {
+                return;
+            }
+
+            var state = _context.Entry(task).State; //entry: Belirttiğimiz entity'nin EF Core tarafından tutulan takip bilgilerine ulaşmamızı sağlar.
+            Console.WriteLine(state); //beklenen çıktı: Unchanged
+        }
     }
 }
