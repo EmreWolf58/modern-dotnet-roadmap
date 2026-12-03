@@ -446,5 +446,69 @@ namespace TaskManagement.Api.Services
 
             Console.WriteLine($"Affected: {affected}");
         }
+
+        // Hafta 6 - Gün 3
+        // Include kullanılmadığında navigation property'lerin
+        // yüklenip yüklenmediğini gözlemlemek için oluşturuldu.
+        public async Task<TaskDetailDto?> GetTaskWithoutIncludeAsync(int id)
+        {
+            // Sadece Task entity'sini getiriyoruz.
+            // İlişkili verilerin yüklenmesini istemiyoruz.
+            var task = await _context.Tasks
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.Id == id && !x.IsDeleted);
+
+            // Task bulunamadıysa null dönüyoruz.
+            if (task is null)
+            {
+                return null;
+            }
+
+            // Entity'yi ilişkili verileri de destekleyen DTO'ya
+            // dönüştürerek sonucu gözlemliyoruz.
+            return _mapper.Map<TaskDetailDto>(task);
+        }
+
+        // Hafta 6 - Gün 3
+        // Eager Loading ile istenen ilişkili verileri
+        // dinamik olarak yüklemek için oluşturuldu.
+        public async Task<TaskDetailDto?> GetTaskWithRelationsAsync(int id, bool includeUser, bool includeComments, bool includeTags)
+        {
+            // Temel sorguyu oluşturuyoruz.
+            // Henüz SQL Server'a sorgu gönderilmedi.
+            IQueryable<TaskModel> query = _context.Tasks
+                .AsNoTracking()
+                .Where(x => !x.IsDeleted);
+
+            // Kullanıcı bilgileri isteniyorsa
+            // User navigation property'sini sorguya dahil et
+            if (includeUser)
+            {
+                query = query.Include(x => x.User);
+            }
+
+            // Yorumlar isteniyorsa Comments koleksiyonunu yükle.
+            if (includeComments)
+            {
+                query = query.Include(x => x.Comments);
+            }
+
+            // Etiketler isteniyorsa Tags koleksiyonunu yükle.
+            if (includeTags)
+            {
+                query = query.Include(x => x.Tags);
+            }
+
+            // Sorgu burada SQL Server'a gönderilir.
+            var task = await query.FirstOrDefaultAsync(x => x.Id == id);
+
+            if (task is null)
+            {
+                return null;
+            }
+
+            // Yüklenen entity ve ilişkilerini DTO'ya dönüştür.
+            return _mapper.Map<TaskDetailDto>(task);
+        }
     }
 }

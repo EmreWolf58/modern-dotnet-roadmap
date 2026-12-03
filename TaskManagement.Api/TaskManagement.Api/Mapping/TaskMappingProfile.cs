@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using TaskManagement.Api.DTOS;
 using TaskManagement.Api.Model.TaskModels;
+using TaskManagement.Api.Model;
 
 namespace TaskManagement.Api.Mapping
 {
@@ -12,6 +13,14 @@ namespace TaskManagement.Api.Mapping
             CreateMap<CreateTaskDto, TaskModel>();//Generic yapıdaki ilk tür kaynak, ikinci tür hedeftir:
             CreateMap<UpdateTaskDto, TaskModel>();//Generic yapıdaki ilk tür kaynak, ikinci tür hedeftir:
             //Property isimleri ve türleri aynı olduğu için AutoMapper otomatik eşleştirir:
+
+            // İlişkili verileri içeren Task detay mapping'i.
+            CreateMap<TaskModel, TaskDetailDto>();
+
+            //Task ile ilişkili entity'lerin DTO mapping'leri.
+            CreateMap<User,TaskUserDto>();
+            CreateMap<Comment,TaskCommentDto>();
+            CreateMap<Tag,TaskTagDto>();
         }
     }
 }

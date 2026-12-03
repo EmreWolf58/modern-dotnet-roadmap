@@ -219,6 +219,7 @@ namespace TaskManagement.Api.Controllers
             return Ok(result);
         }
 
+        [HttpGet("filtering-sorting-example")]
         public async Task<IActionResult> FilteringSortingExample([FromQuery] TaskFilterQuery filter)
         {
             var result = await _taskServices.FilteringSortingExp(filter);
@@ -231,5 +232,37 @@ namespace TaskManagement.Api.Controllers
             var result = await _taskServices.PaginationExp(filter);
             return Ok(result);
         }
+
+        // Include kullanılmadan Task detayını getirir.
+        [HttpGet("{id}/without-include")]
+        public async Task<ActionResult<ApiResponse<TaskDetailDto>>> GetTaskWithoutInclude(int id)
+        {
+            var result = await _taskServices.GetTaskWithoutIncludeAsync(id);
+
+            if (result is  null)
+            {
+                return NotFound(ApiResponse<TaskDetailDto>.CreateFailure("Task bulunamadı"));
+            }
+
+            return Ok(ApiResponse<TaskDetailDto>.CreateSuccess(result, "Task başarıyla getirildi."));
+        }
+
+        // Hafta 6 - Gün 3
+        // İstenen ilişkileri query parametrelerine göre yükler.
+        [HttpGet("{id}/with-relations")]
+        public async Task<ActionResult<ApiResponse<TaskDetailDto>>> GetTaskWithRelations(int id, [FromQuery] bool includeUser = false, [FromQuery] bool includeComments = false, [FromQuery] bool includeTags = false)
+        {
+            // Query parametrelerini servis katmanına gönderiyoruz.
+            var result = await _taskServices.GetTaskWithRelationsAsync(id,includeUser,includeComments,includeTags);
+
+            if (result is null)
+            {
+                return NotFound(ApiResponse<TaskDetailDto>.CreateFailure("Task bulunamadı"));
+            }
+
+            return Ok(ApiResponse<TaskDetailDto>.CreateSuccess(result, "Task başarıyla getirildi."));
+        }
+
+
     }
 }

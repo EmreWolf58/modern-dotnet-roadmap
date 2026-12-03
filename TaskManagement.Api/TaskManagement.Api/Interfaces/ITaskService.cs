@@ -15,6 +15,9 @@ namespace TaskManagement.Api.Interfaces
         Task<List<TaskDto>> ProjectionExp();
         Task<List<TaskDto>> FilteringSortingExp( TaskFilterQuery filter);
         Task<PagedResponse<TaskDto>> PaginationExp(TaskFilterQuery filter);
+
+        Task<TaskDetailDto?> GetTaskWithoutIncludeAsync(int id);
+        Task<TaskDetailDto?> GetTaskWithRelationsAsync(int id, bool includeUser, bool includeComments, bool includeTags);
     }
 }
 /*
