@@ -91,6 +91,7 @@ namespace TaskManagement.Api.Services
             var pagedTasks = await filteredTasks
                 .Skip((query.Page - 1) * query.PageSize)
                 .Take(query.PageSize)
+                .AsNoTracking() // AsNoTracking ile sorgu sonucu dönen entityler context tarafından takip edilmez. Bu sayede performans artışı sağlanır.
                 .ToListAsync();
 
             var taskDtos = _mapper.Map<List<TaskDto>>(pagedTasks);
@@ -142,7 +143,9 @@ namespace TaskManagement.Api.Services
 
         public async Task<TaskDto?> GetByIdAsync(int id)
         {
-            var task = await _context.Tasks.FirstOrDefaultAsync(task => task.Id == id && !task.IsDeleted);
+            var task = await _context.Tasks
+                .AsNoTracking()
+                .FirstOrDefaultAsync(task => task.Id == id && !task.IsDeleted);
 
             if (task is null)
             {
@@ -424,15 +427,24 @@ namespace TaskManagement.Api.Services
 
         public async Task ChangeTrackerExp()
         {
-            var task = await _context.Tasks.FirstOrDefaultAsync(x => x.Id == 1);
+            var task = await _context.Tasks
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.Id ==1);
 
             if (task == null)
             {
                 return;
             }
 
-            var state = _context.Entry(task).State; //entry: Belirttiğimiz entity'nin EF Core tarafından tutulan takip bilgilerine ulaşmamızı sağlar.
-            Console.WriteLine(state); //beklenen çıktı: Unchanged
+            Console.WriteLine(_context.Entry(task).State);
+
+            task.Title = "No Tracking Test";
+
+            Console.WriteLine(_context.Entry(task).State);
+
+            var affected = await _context.SaveChangesAsync();
+
+            Console.WriteLine($"Affected: {affected}");
         }
     }
 }
