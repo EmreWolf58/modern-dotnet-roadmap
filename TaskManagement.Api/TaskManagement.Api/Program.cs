@@ -390,6 +390,7 @@ builder.Services.AddHttpClient<IExternalTodoService, ExternalTodoService>(client
 //connection DI
 builder.Services.AddDbContext<AppDbContext>(options => //AppDbContext'i ASP.NET Core'un Dependency Injection container'ına kaydeder.
 {
+    //options.UseLazyLoadingProxies();// Lazy Loading özelliğini etkinleştirir.
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")); //AppDbContext istediğim zaman bunu EF Core ile oluştur ve SQL Server kullan.
 });
 

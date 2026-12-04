@@ -22,6 +22,9 @@ namespace TaskManagement.Api.Interfaces
         // Hafta 6 - Gün 4
         Task<object?> ThenIncludeExp(int id);
         Task<TaskDetailDto?> ExplicitLoadingExp(int id, bool loadUser, bool loadComments, bool loadTags);
+
+        // Lazy Loading örneğinin metot sözleşmesi.
+        Task<object?> LazyLoadingExp(int id);
     }
 }
 /*

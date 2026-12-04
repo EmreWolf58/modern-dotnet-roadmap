@@ -6,6 +6,6 @@ namespace TaskManagement.Api.Model
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
-        public ICollection<TaskModel> Tasks { get; set; } = new List<TaskModel>();
+        public virtual ICollection<TaskModel> Tasks { get; set; } = new List<TaskModel>();
     }
 }

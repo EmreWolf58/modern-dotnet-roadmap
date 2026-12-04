@@ -289,5 +289,18 @@ namespace TaskManagement.Api.Controllers
             return Ok(result);
         }
 
+
+        [HttpGet("{id}/lazy-loading-example")] // Lazy Loading test endpoint'ini tanımlar.
+        public async Task<IActionResult> LazyLoadingExample(int id)
+        {
+            var result = await _taskServices.LazyLoadingExp(id);
+
+            if (result is null)// Görev bulunamadıysa kontrol eder.
+            {
+                return NotFound();
+            }
+            return Ok(result); // Deney sonucunu HTTP 200 ile döndürür.
+        }
+
     }
 }

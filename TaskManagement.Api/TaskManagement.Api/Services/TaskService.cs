@@ -583,5 +583,38 @@ namespace TaskManagement.Api.Services
 
             return _mapper.Map<TaskDetailDto>(task);
         }
+
+        // Hafta 6 - Gün 5: Lazy Loading örneği.
+        public async Task<object?> LazyLoadingExp(int id)
+        {
+            var task = await _context.Tasks
+                .AsNoTracking()// Entity'nin context tarafından takip edilmesini sağlar.
+                .FirstOrDefaultAsync(x => x.Id == id && !x.IsDeleted);// İlgili görevi getirir.
+
+            if (task is null)// Görevin bulunup bulunmadığını kontrol eder.
+            {
+                return null;
+            }
+
+            var reference = _context.Entry(task)
+                .Reference(x => x.User);// User ilişkisine ait EF Core bilgilerine erişir.
+            bool before = reference.IsLoaded;// User yüklenmeden önceki durumu alır.
+            var username = task.User.Username;// User bilgisi otomatik olarak yüklenir.
+            bool after = reference.IsLoaded;// User yüklendikten sonraki durumu alır.
+            var commentCount = task.Comments.Count;// Comments koleksiyonunu otomatik yükler.
+            var tagCount = task.Tags.Count;// Tags koleksiyonunu otomatik yükler.
+
+            return new
+            {
+                task.Id,
+                task.Title,
+                Username = username,
+                CommentCount = commentCount,
+                TagCount = tagCount,
+                BeforeLoaded = before,
+                AfterLoaded = after
+            };
+
+        }
     }
 }

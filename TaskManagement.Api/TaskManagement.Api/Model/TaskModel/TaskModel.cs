@@ -11,8 +11,8 @@
         public DateTime? DeletedDate { get; set; }
         public int Priority { get; set; }
         public int UserId { get; set; }
-        public User User { get; set; } = null!;
-        public ICollection<Comment> Comments { get; set; } = new List<Comment>();
-        public ICollection<Tag> Tags { get; set; } = new List<Tag>();
+        public virtual User User { get; set; } = null!; // İlişkili kullanıcıyı temsil eder.
+        public virtual ICollection<Comment> Comments { get; set; } = new List<Comment>();  // Göreve ait yorumları temsil eder.
+        public virtual ICollection<Tag> Tags { get; set; } = new List<Tag>();  // Göreve ait etiketleri temsil eder.
     }
 }

@@ -7,7 +7,7 @@ namespace TaskManagement.Api.Model
         public int Id { get; set; }
         public string Username { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
-        public ICollection<TaskModel> Tasks { get; set; } = new List<TaskModel>();
-        public UserProfile? Profile { get; set; }
+        public virtual ICollection<TaskModel> Tasks { get; set; } = new List<TaskModel>();
+        public virtual UserProfile? Profile { get; set; }
     }
 }

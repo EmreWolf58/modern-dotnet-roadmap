@@ -8,6 +8,6 @@ namespace TaskManagement.Api.Model
         public string Content { get; set; } = string.Empty;
         public DateTime CreatedDate { get; set; }
         public int TaskId { get; set; }
-        public TaskModel Task { get; set; } = null!;
+        public virtual TaskModel Task { get; set; } = null!;
     }
 }
