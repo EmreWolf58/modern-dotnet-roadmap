@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.EntityFrameworkCore;
 using TaskManagement.Api.Data;
 using AutoMapper.QueryableExtensions;
+using TaskManagement.Api.Model;
 
 namespace TaskManagement.Api.Services
 {
@@ -508,6 +509,78 @@ namespace TaskManagement.Api.Services
             }
 
             // Yüklenen entity ve ilişkilerini DTO'ya dönüştür.
+            return _mapper.Map<TaskDetailDto>(task);
+        }
+
+        // Hafta 6 - Gün 4: ThenInclude
+        // Task üzerinden User'a, User üzerinden Profile'a ulaşır.
+        public async Task<object?> ThenIncludeExp(int id)
+        {
+            var task = await _context.Tasks
+                .AsNoTracking()
+                .Include(x => x.User)
+                .ThenInclude(x => x.Profile)
+                .FirstOrDefaultAsync(x => x.Id == id && !x.IsDeleted);
+
+            if (task is null)
+            {
+                return null;
+            }
+
+            // Döngüsel JSON referanslarını önlemek için
+            // sadece ihtiyacımız olan bilgileri dönüyoruz.
+            return new
+            {
+                task.Id,
+                task.Title,
+                User = new
+                {
+                    task.User.Id,
+                    task.User.Username,
+                    ProfileLoaded = task.User.Profile != null
+                }
+            };
+
+        }
+
+        // Hafta 6 - Gün 4: Explicit Loading
+        // İlişkili verileri ihtiyaç duyulduğunda manuel yükler.
+        public async Task<TaskDetailDto?> ExplicitLoadingExp(int id, bool loadUser, bool loadComments, bool loadTags)
+        {
+            // Önce sadece Task entity'sini getiriyoruz.
+            var task = await _context.Tasks
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.Id == id && !x.IsDeleted);
+
+            if (task is null)
+            {
+                return null;
+            }
+
+            // Tekil navigation property'yi yükle.
+            if (loadUser)
+            {
+                await _context.Entry(task)
+                    .Reference(x => x.User)
+                    .LoadAsync();
+            }
+
+            // Yorum koleksiyonunu yükle.
+            if (loadComments)
+            {
+                await _context.Entry(task)
+                    .Collection(x => x.Comments)
+                    .LoadAsync();
+            }
+
+            // Etiket koleksiyonunu yükle.
+            if (loadTags)
+            {
+                await _context.Entry(task)
+                    .Collection(x => x.Tags)
+                    .LoadAsync();
+            }
+
             return _mapper.Map<TaskDetailDto>(task);
         }
     }

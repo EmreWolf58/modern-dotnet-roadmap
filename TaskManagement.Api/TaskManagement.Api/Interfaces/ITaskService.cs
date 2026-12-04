@@ -18,6 +18,10 @@ namespace TaskManagement.Api.Interfaces
 
         Task<TaskDetailDto?> GetTaskWithoutIncludeAsync(int id);
         Task<TaskDetailDto?> GetTaskWithRelationsAsync(int id, bool includeUser, bool includeComments, bool includeTags);
+
+        // Hafta 6 - Gün 4
+        Task<object?> ThenIncludeExp(int id);
+        Task<TaskDetailDto?> ExplicitLoadingExp(int id, bool loadUser, bool loadComments, bool loadTags);
     }
 }
 /*

@@ -263,6 +263,31 @@ namespace TaskManagement.Api.Controllers
             return Ok(ApiResponse<TaskDetailDto>.CreateSuccess(result, "Task başarıyla getirildi."));
         }
 
+        // ThenInclude örneği.
+        [HttpGet("{id}/then-include-example")]
+        public async Task<IActionResult> ThenIncludeExample(int id)
+        {
+            var result = await _taskServices.ThenIncludeExp(id);
+
+            if (result is null)
+            {
+                return NotFound();
+            }
+            return Ok(result);
+        }
+
+        // Explicit Loading örneği.
+        [HttpGet("{id}/explicit-loading-example")]
+        public async Task<IActionResult> ExplicitLoadingExample(int id, [FromQuery] bool loadUser = false, [FromQuery] bool loadComments = false, [FromQuery] bool loadTags = false)
+        {
+            var result = await _taskServices.ExplicitLoadingExp(id, loadUser, loadComments, loadTags);
+
+            if (result is null)
+            {
+                return NotFound();
+            }
+            return Ok(result);
+        }
 
     }
 }
