@@ -302,5 +302,17 @@ namespace TaskManagement.Api.Controllers
             return Ok(result); // Deney sonucunu HTTP 200 ile döndürür.
         }
 
+
+        // N+1 problemi ve optimize edilmiş sorgu örneği.
+        [HttpGet("n-plus-one-example")]
+        public async Task<IActionResult> NPlusOneExample([FromQuery] bool optimized = false)
+        {
+            // Seçilen sorgu yöntemini servis katmanına gönderir.
+            var result = await _taskServices.NPlusOneExp(optimized);
+
+            // Deney sonucunu HTTP 200 ile döndürür.
+            return Ok(result);
+        }
+
     }
 }

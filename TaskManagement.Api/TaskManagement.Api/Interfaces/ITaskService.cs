@@ -25,6 +25,9 @@ namespace TaskManagement.Api.Interfaces
 
         // Lazy Loading örneğinin metot sözleşmesi.
         Task<object?> LazyLoadingExp(int id);
+
+        // Hafta 7 - Gün 1: N+1 problemini inceleme.
+        Task<object> NPlusOneExp(bool optimized);
     }
 }
 /*

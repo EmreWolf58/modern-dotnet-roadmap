@@ -616,5 +616,58 @@ namespace TaskManagement.Api.Services
             };
 
         }
+
+        // Hafta 7 - Gün 1: N+1 problemi ve SQL analizi.
+        public async Task<object> NPlusOneExp(bool optimized)
+        {
+            // Silinmemiş görevleri getirecek sorguyu oluşturur.
+            IQueryable<TaskModel> query = _context.Tasks
+                .AsNoTracking()
+                .Where(x => !x.IsDeleted);
+
+            // Optimize edilmiş sorguda yorumları da yükler.
+            if (optimized)
+            {
+                query = query.Include(x => x.Comments).AsSingleQuery(); // AsSingleQuery ile tek bir SQL sorgusu oluşturur.
+            }
+
+            // EF Core'un ürettiği SQL sorgusunu alır.
+            var sql = query.ToQueryString();
+
+            // Üretilen SQL sorgusunu loglar.
+            _logger.LogInformation("Generated SQL: {Sql}", sql);
+
+
+            // Sorguyu çalıştırarak görevleri getirir.
+            var tasks = await query.ToListAsync();
+
+            // Görevlerin bilgilerini tutacak listeyi oluşturur.
+            var result = new List<object>();
+
+            foreach (var task in tasks)
+            {
+                // Include yoksa Lazy Loading ile ek sorgu oluşur.
+                var commentCount = optimized ? task.Comments.Count // Include ile yüklenen yorumları sayar.
+                    : await _context.Comments
+                    .CountAsync(x =>x.TaskId == task.Id); // Her görev için ayrı SQL sorgusu gönderir.
+
+                // Görev bilgilerini sonuç listesine ekler.
+                result.Add(new
+                {
+                    task.Id,
+                    task.Title,
+                    CommentCount = commentCount
+                });
+            }
+
+            //Deneyin sonucunu ve üretilen SQL'i döndürür.
+            return new
+            {
+                Optimized = optimized,
+                TaskCount = tasks.Count,
+                GeneratedSql = sql,
+                Tasks = result
+            };
+        }
     }
 }
