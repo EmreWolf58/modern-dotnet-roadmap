@@ -669,5 +669,56 @@ namespace TaskManagement.Api.Services
                 Tasks = result
             };
         }
+
+        // Hafta 7 - Gün 2: Include ve Projection karşılaştırması.
+        public async Task<object> ProjectionPerformanceExp (bool optimized)
+        {
+            var query = _context.Tasks
+                .AsNoTracking() // Entity takibini kapatır.
+                .Where(x => !x.IsDeleted); // Silinmemiş görevleri seçer.
+
+            if (optimized)
+            {
+                var projectedQuery = query.Select(x => new
+                {
+                    x.Title,
+                    UserName = x.User.Username,
+                    CommentCount = x.Comments.Count
+                });
+
+                var sql = projectedQuery.ToQueryString(); // sql sorgusunu alır.
+
+                var result = await projectedQuery.ToListAsync(); // Sorguyu çalıştırır.
+
+                return new
+                {
+                    Optimized = true,
+                    GeneratedSql = sql,
+                    Tasks = result
+                };
+            }
+
+            var includeQuery = query
+                .Include(x => x.User)// Kullanıcı entity'sini yükler.
+                .Include(x => x.Comments);// Tüm yorumları yükler.
+
+            var includeSql = includeQuery.ToQueryString(); // SQL'i alır.
+
+            var tasks = await includeQuery.ToListAsync(); // Sorguyu çalıştırır.
+
+            var includeResult = tasks.Select(x => new
+            {
+                x.Title,
+                Username = x.User.Username,
+                CommentCount = x.Comments.Count
+            }).ToList();
+
+            return new
+            {
+                Optimized = false,
+                GeneratedSql = includeSql,
+                Tasks = includeResult
+            };
+        }
     }
 }

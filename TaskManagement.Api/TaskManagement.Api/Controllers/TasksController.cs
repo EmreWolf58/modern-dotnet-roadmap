@@ -314,5 +314,14 @@ namespace TaskManagement.Api.Controllers
             return Ok(result);
         }
 
+        // Projection performans karşılaştırması.
+        [HttpGet("projection-performance-example")]
+        public async Task<IActionResult> ProjectionPerformanceExample([FromQuery] bool optimized = false)
+        {
+            var result = await _taskServices.ProjectionPerformanceExp(optimized);  // Seçilen yöntemi çalıştırır.
+
+            return Ok(result); // Deney sonucunu HTTP 200 ile döndürür.
+        }
+
     }
 }

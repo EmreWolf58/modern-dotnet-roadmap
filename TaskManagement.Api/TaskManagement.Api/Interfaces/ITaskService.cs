@@ -28,6 +28,9 @@ namespace TaskManagement.Api.Interfaces
 
         // Hafta 7 - Gün 1: N+1 problemini inceleme.
         Task<object> NPlusOneExp(bool optimized);
+
+        // Hafta 7 - Gün 2: Projection optimizasyonu.
+        Task<object> ProjectionPerformanceExp(bool optimized);
     }
 }
 /*
