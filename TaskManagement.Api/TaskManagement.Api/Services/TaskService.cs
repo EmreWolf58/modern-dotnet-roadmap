@@ -720,5 +720,45 @@ namespace TaskManagement.Api.Services
                 Tasks = includeResult
             };
         }
+
+        // Hafta 7 - Gün 3: Single Query ve Split Query.
+        public async Task<object> SingleSplitQueryExp(bool splitQuery)
+        {
+            var query = _context.Tasks
+                .AsNoTracking() // Entity takibini kapatır
+                .Where(x => !x.IsDeleted)// Silinmemiş görevleri seçer.
+                .Include(x => x.Comments)// Yorumları dahil eder.
+                .Include(x => x.Tags)// Etiketleri dahil eder.
+                .AsQueryable();// Sorgunun dinamik değiştirilmesini sağlar.
+
+
+            if (splitQuery)
+            {
+                query = query.AsSplitQuery(); // Sorguyu parçalara böler.
+            }
+            else
+            {
+                query = query.AsSingleQuery();// Tek SQL sorgusu oluşturur.
+            }
+
+            var sql = query.ToQueryString(); // SQL sorgusunu alır
+            var tasks = await query.ToListAsync(); // Sorguları çalıştırır.
+
+            var result = tasks.Select(x => new
+            {
+                x.Id,
+                x.Title,
+                CommentCount = x.Comments.Count,
+                TagCount = x.Tags.Count
+            }).ToList();
+
+            return new
+            {
+                SplitQuery = splitQuery,
+                TaskCount = tasks.Count,
+                GeneratedSql = sql,
+                Tasks = result
+            };
+        }
     }
 }

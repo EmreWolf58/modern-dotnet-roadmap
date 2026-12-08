@@ -323,5 +323,13 @@ namespace TaskManagement.Api.Controllers
             return Ok(result); // Deney sonucunu HTTP 200 ile döndürür.
         }
 
+        // Single Query ve Split Query karşılaştırma endpoint'i.
+        [HttpGet("single-split-query-example")]
+        public async Task<IActionResult> SingleSplitQueryExample([FromQuery] bool splitQuery = false)
+        {
+            var result = await _taskServices.SingleSplitQueryExp(splitQuery); // Seçilen yöntemi çalıştırır.
+            return Ok(result);
+        }
+
     }
 }
