@@ -13,6 +13,7 @@ using Microsoft.EntityFrameworkCore;
 using TaskManagement.Api.Data;
 using AutoMapper.QueryableExtensions;
 using TaskManagement.Api.Model;
+using System.Diagnostics; // Stopwatch ile süre ölçmemizi sağlar.
 
 namespace TaskManagement.Api.Services
 {
@@ -28,6 +29,22 @@ namespace TaskManagement.Api.Services
         private readonly object _cacheLock = new();
         private readonly AppDbContext _context;
         private readonly ICurrentUserService _currentUserService;
+
+        // Hafta 7 - Gün 4: Senkron derlenmiş sorgu.
+        private static readonly Func<AppDbContext, int, TaskModel?> //iki parametre alan ve bir TaskModel döndüren bir delegate oluşturduk.
+            _compiledGetTaskById = EF.CompileQuery( //EF.CompileQuery(...) : İçerisine verdiğimiz LINQ sorgusunu derlenmiş sorgu olarak hazırlar.
+                (AppDbContext context, int id) => context.Tasks
+                    .AsNoTracking() // Entity takibini kapatır.
+                    .FirstOrDefault(x => x.Id == id && !x.IsDeleted)
+            ); //Nasıl kullanılır? : var task = _compiledGetTaskById(_context, 1); , Farklı parametrelerle aynı derlenmiş sorguyu çalıştırabiliriz.
+
+        // Hafta 7 - Gün 4: Asenkron derlenmiş sorgu.
+        private static readonly Func<AppDbContext, int, Task<TaskModel?>>
+            _compiledGetTaskByIdAsync = EF.CompileAsyncQuery(
+                (AppDbContext context, int id) => context.Tasks
+                .AsNoTracking()
+                .FirstOrDefault(x => x.Id == id && !x.IsDeleted)
+            ); //Nasıl kullanılır? : var task = await _compiledGetTaskByIdAsync(_context, 1);
 
         public TaskService(IOptions<ApplicationSettings> settings, IMapper mapper, TaskEventPublisher taskEventPublisher, IMemoryCache memoryCache, ILogger<TaskService> logger, IOutputCacheStore outputCacheStore, AppDbContext context, ICurrentUserService currentUserService)
         {
@@ -758,6 +775,52 @@ namespace TaskManagement.Api.Services
                 TaskCount = tasks.Count,
                 GeneratedSql = sql,
                 Tasks = result
+            };
+        }
+
+
+        // Hafta 7 - Gün 4: Normal ve derlenmiş sorgu karşılaştırması.
+        public async Task<object> CompiledQueryExp(int id, int repeatCount)
+        {
+            repeatCount = Math.Clamp(repeatCount, 1, 1000); // repeatCount değerini 1 ile 1000 arasında sınırlıyoruz.
+
+            // İlk çalıştırma maliyetini ölçüme dahil etmemek için sorguları ısıtır.
+            await _context.Tasks
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.Id == id && !x.IsDeleted);
+
+            await _compiledGetTaskByIdAsync(_context, id);
+            var stopwatch = Stopwatch.StartNew(); // Zaman ölçümünü başlatır.
+
+            // Normal sorguyu belirtilen sayıda çalıştırır.
+            for (int i = 0; i < repeatCount; i++)
+            {
+                await _context.Tasks
+                    .AsNoTracking()// Entity takibini kapatır.
+                    .FirstOrDefaultAsync(x => x.Id == id && !x.IsDeleted);
+            }
+
+            stopwatch.Stop(); // Zaman ölçümünü durdurur.
+
+            var normalTime = stopwatch.Elapsed.TotalMilliseconds;  //Normal sorgu süresi.
+            stopwatch.Restart();// Süreyi sıfırlar ve yeniden başlatır.
+
+            // Derlenmiş sorguyu belirtilen sayıda çalıştırır.
+            for (int i = 0; i < repeatCount; i++)
+            {
+                await _compiledGetTaskByIdAsync(_context, id);
+            }
+
+            stopwatch.Stop();
+            var compiledTime = stopwatch.Elapsed.TotalMilliseconds;
+
+            return new
+            {
+                TaskId = id,
+                RepeatCount = repeatCount,
+                NormalQueryMs = Math.Round(normalTime, 2),
+                CompiledQueryMs = Math.Round(compiledTime, 2),
+                DifferenceMs = Math.Round(normalTime - compiledTime, 2)
             };
         }
     }

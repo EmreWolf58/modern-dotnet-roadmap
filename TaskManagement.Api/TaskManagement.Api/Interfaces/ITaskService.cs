@@ -34,6 +34,9 @@ namespace TaskManagement.Api.Interfaces
 
         // Hafta 7 - Gün 3: Single Query ve Split Query karşılaştırması.
         Task<object> SingleSplitQueryExp(bool splitQuery);
+
+        // Hafta 7 - Gün 4: Compiled Query performans karşılaştırması.
+        Task<object> CompiledQueryExp(int id, int repeatCount);
     }
 }
 /*

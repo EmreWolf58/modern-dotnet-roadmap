@@ -9,6 +9,9 @@ using TaskManagement.Api.ModelBinders;
 using TaskManagement.Api.Responses;
 using Microsoft.AspNetCore.OutputCaching;
 using System.Text.Json;
+using TaskManagement.Api.Data;
+using TaskManagement.Api.Model.TaskModels;
+using Microsoft.EntityFrameworkCore;
 
 namespace TaskManagement.Api.Controllers
 {
@@ -331,5 +334,12 @@ namespace TaskManagement.Api.Controllers
             return Ok(result);
         }
 
+        // Compiled Query performans karşılaştırma endpoint'i.
+        [HttpGet("compiled-query-example")]
+        public async Task<IActionResult> CompiledQueryExample([FromQuery] int id =1, [FromQuery] int repeatCount = 100)
+        {
+            var result = await _taskServices.CompiledQueryExp(id, repeatCount);
+            return Ok(result);
+        }
     }
 }
