@@ -40,6 +40,9 @@ namespace TaskManagement.Api.Interfaces
 
         // Hafta 7 - Gün 5: Toplu görev güncelleme.
         Task<int> BulkUpdateExp(int userId);
+
+        // Hafta 8 - Gün 1: Transaction örneği.
+        Task<object> TransactionExp(int userId, bool simulateError);
     }
 }
 /*

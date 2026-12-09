@@ -836,5 +836,76 @@ namespace TaskManagement.Api.Services
 
             return affectedRows; // Güncellenen kayıt sayısını döndürür.
         }
+
+
+        // Hafta 8 - Gün 1: Explicit Transaction örneği.
+        public async Task<object> TransactionExp(int userId, bool simulateError)
+        {
+            // Kullanıcının var olup olmadığını kontrol eder.
+            var userExist = await _context.Users.AnyAsync(x => x.Id == userId);
+
+            if (!userExist)
+            {
+                return new { Success = false, Message = "Kullanıcı bulunamadı" };
+            }
+
+            // Manuel transaction başlatır.
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+
+            try
+            {
+                // Yeni görev oluşturur.
+                var task = new TaskModel
+                {
+                    Title = "Transaction Test",
+                    Description = "Transaction öğreniyorum.",
+                    CreatedDate = DateTime.Now,
+                    UserId = userId,
+                    IsCompleted = false
+                };
+
+                _context.Tasks.Add(task);// Görevi eklenmek üzere işaretler.
+                await _context.SaveChangesAsync();// Görevi veritabanına gönderir.
+
+                // Rollback işlemini test etmek için bilinçli hata oluşturur.
+                if (simulateError)
+                {
+                    throw new InvalidOperationException("Test amaçlı hata");
+                }
+
+                // Oluşturulan göreve yorum ekler.
+                var comment = new Comment
+                {
+                    TaskId = task.Id,
+                    Content = "Transaction ile eklenen yorum.",
+                    CreatedDate = DateTime.Now
+                };
+
+                _context.Comments.Add(comment);// Yorumu eklenmek üzere işaretler.
+                await _context.SaveChangesAsync(); // Yorumu veritabanına gönderir.
+                await transaction.CommitAsync(); // Bütün işlemleri kalıcı hale getirir.
+
+                return new
+                {
+                    Success = true,
+                    TaskId = task.Id,
+                    CommentId = comment.Id,
+                    Message = "Transaction başarılı."
+                };
+            }
+            catch (Exception ex)
+            {
+
+                await transaction.RollbackAsync();
+                _context.ChangeTracker.Clear();
+                _logger.LogError(ex, "Transaction başarısız."); // Hatayı loglar.
+
+                return new
+                {
+                    Success = false,
+                    Message = "Transaction geri alındı."
+                };
+            }
+        }
     }
 }

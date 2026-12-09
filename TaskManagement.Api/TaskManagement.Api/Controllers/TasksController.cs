@@ -350,5 +350,15 @@ namespace TaskManagement.Api.Controllers
 
             return Ok(new { AffectedRows = affectedRows});
         }
+
+        // Hafta 8 - Gün 1: Transaction test endpoint'i.
+        [HttpPost("transaction-example")]
+        public async Task<IActionResult> TransactionExample([FromQuery] int userId,[FromQuery] bool simulateError = false)
+        {
+            // Transaction örneğini çalıştırır.
+            var result = await _taskServices.TransactionExp(userId, simulateError);
+
+            return Ok(result);
+        }
     }
 }
