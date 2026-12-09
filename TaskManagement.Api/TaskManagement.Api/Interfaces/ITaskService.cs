@@ -37,6 +37,9 @@ namespace TaskManagement.Api.Interfaces
 
         // Hafta 7 - Gün 4: Compiled Query performans karşılaştırması.
         Task<object> CompiledQueryExp(int id, int repeatCount);
+
+        // Hafta 7 - Gün 5: Toplu görev güncelleme.
+        Task<int> BulkUpdateExp(int userId);
     }
 }
 /*

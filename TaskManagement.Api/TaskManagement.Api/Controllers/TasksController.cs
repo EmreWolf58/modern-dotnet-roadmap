@@ -341,5 +341,14 @@ namespace TaskManagement.Api.Controllers
             var result = await _taskServices.CompiledQueryExp(id, repeatCount);
             return Ok(result);
         }
+
+        // Toplu güncelleme endpoint'i.
+        [HttpPut("bulk-update-example")]
+        public async Task<IActionResult> BulkUpdateExample(int userId)
+        {
+            var affectedRows = await _taskServices.BulkUpdateExp(userId);
+
+            return Ok(new { AffectedRows = affectedRows});
+        }
     }
 }

@@ -823,5 +823,18 @@ namespace TaskManagement.Api.Services
                 DifferenceMs = Math.Round(normalTime - compiledTime, 2)
             };
         }
+
+
+        // Hafta 7 - Gün 5: ExecuteUpdateAsync örneği.
+        public async Task<int> BulkUpdateExp(int userId)
+        {
+            var affectedRows = await _context.Tasks
+                .Where(x => x.UserId == userId)// Kullanıcının görevlerini seçer.
+                .Where(x => !x.IsDeleted && !x.IsCompleted) // Aktif ve tamamlanmamış görevleri seçer.
+                .ExecuteUpdateAsync(setters => setters
+                .SetProperty(x => x.IsCompleted, true)); // Görevleri toplu olarak günceller.
+
+            return affectedRows; // Güncellenen kayıt sayısını döndürür.
+        }
     }
 }
