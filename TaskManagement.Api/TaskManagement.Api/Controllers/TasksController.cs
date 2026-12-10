@@ -374,5 +374,21 @@ namespace TaskManagement.Api.Controllers
 
             return Ok(result);
         }
+
+        // Hafta 8 - Gün 3: Raw SQL test endpoint'i.
+        [HttpGet("raw-sql-example")]
+        public async Task<IActionResult> RawSqlExample([FromQuery] int userId, [FromQuery] int method = 1)
+        {
+            // Geçersiz yöntem seçilmesini engeller.
+            if (method < 1 || method > 3)
+            {
+                return BadRequest("Method değeri 1,2 veya 3 olmalıdır.");
+            }
+
+            // Seçilen SQL sorgulama yöntemini çalıştırır.
+            var result = await _taskServices.RawSqlExp(userId,method);
+
+            return Ok(result);
+        }
     }
 }

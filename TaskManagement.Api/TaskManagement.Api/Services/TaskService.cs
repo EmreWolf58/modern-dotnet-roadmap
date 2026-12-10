@@ -974,5 +974,47 @@ namespace TaskManagement.Api.Services
                 };
             }
         }
+
+        // Hafta 8 - Gün 3: Raw SQL sorgulama yöntemleri.
+        public async Task<object> RawSqlExp(int userId, int method)
+        {
+            IQueryable<TaskModel> query;
+
+            switch (method)
+            {
+                case 1:
+                    // FromSql ile güvenli parametreli sorgu oluşturur.
+                    query = _context.Tasks.FromSql(
+                        $"SELECT * FROM Tasks WHERE UserId = {userId} AND IsDeleted = 0");
+                    break;
+                case 2:
+                    // FromSqlInterpolated ile parametreli sorgu oluşturur.
+                    query = _context.Tasks.FromSqlInterpolated(
+                        $"SELECT * FROM Tasks WHERE UserId = {userId} AND IsDeleted = 0");
+                    break;
+                case 3:
+                    // FromSqlRaw ile güvenli parametreli sorgu oluşturur.
+                    query = _context.Tasks.FromSqlRaw(
+                        "SELECT * FROM Tasks WHERE UserId = {0} AND IsDeleted = 0",userId);
+                    break;
+                default:
+                    throw new ArgumentException("Geçersiz sorgu yöntemi");
+            }
+
+            query = query.AsNoTracking();// Entity takibini kapatır.
+
+            var sql = query.ToQueryString(); // Oluşturulan SQL sorgusunu alır.
+            var tasks = await query.ToListAsync(); // SQL sorgusunu çalıştırır.
+            var result = _mapper.Map<List<TaskDto>>(tasks); // Entity'leri DTO'ya dönüştürür.
+
+            return new
+            {
+                Method = method,
+                UserId = userId,
+                TaskCount = tasks.Count,
+                GeneratedSql = sql,
+                Tasks = result
+            };
+        }
     }
 }

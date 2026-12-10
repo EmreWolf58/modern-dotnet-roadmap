@@ -46,6 +46,9 @@ namespace TaskManagement.Api.Interfaces
 
         // Hafta 8 - Gün 2: Optimistic Concurrency örneği.
         Task<object?> ConcurrencyExp(int id);
+
+        // Hafta 8 - Gün 3: Raw SQL sorgulama örneği.
+        Task<object> RawSqlExp(int userId, int method);
     }
 }
 /*
