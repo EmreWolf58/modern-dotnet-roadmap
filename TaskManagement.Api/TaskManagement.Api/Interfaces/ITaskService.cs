@@ -43,6 +43,9 @@ namespace TaskManagement.Api.Interfaces
 
         // Hafta 8 - Gün 1: Transaction örneği.
         Task<object> TransactionExp(int userId, bool simulateError);
+
+        // Hafta 8 - Gün 2: Optimistic Concurrency örneği.
+        Task<object?> ConcurrencyExp(int id);
     }
 }
 /*

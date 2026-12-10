@@ -23,6 +23,12 @@ namespace TaskManagement.Api.Data.Configurations
                 x.UserId,
                 x.IsCompleted
             });
+
+            // SQL Server tarafından yönetilen concurrency token oluşturur.
+            builder.Property(x => x.RowVersion)
+                .IsRowVersion();
+
+
             /*
              şöyle yazıyorduk:
                 modelBuilder.Entity<TaskModel>()

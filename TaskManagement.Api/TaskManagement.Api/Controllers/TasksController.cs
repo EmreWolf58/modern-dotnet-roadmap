@@ -360,5 +360,19 @@ namespace TaskManagement.Api.Controllers
 
             return Ok(result);
         }
+
+        // Hafta 8 - Gün 2: Concurrency test endpoint'i.
+        [HttpPut("{id}/concurrency-example")]
+        public async Task<IActionResult> ConcurrencyExample(int id)
+        {
+            var result = await _taskServices.ConcurrencyExp(id);
+
+            if (result is null)
+            {
+                return NotFound();
+            }
+
+            return Ok(result);
+        }
     }
 }

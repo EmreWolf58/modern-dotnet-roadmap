@@ -907,5 +907,72 @@ namespace TaskManagement.Api.Services
                 };
             }
         }
+
+        // Hafta 8 - Gün 2: Optimistic Concurrency örneği.
+        public async Task<object?> ConcurrencyExp(int id)
+        {
+            // Kullanıcı A'nın görevi açmasını simüle eder.
+            var task = await _context.Tasks
+                .FirstOrDefaultAsync(x => x.Id == id && !x.IsDeleted);
+
+            if (task is null)
+            {
+                return null;
+            }
+
+            // İlk okunan versiyon ve öncelik değerlerini saklar.
+            var originalVersion = Convert.ToHexString(task.RowVersion);
+            var originalPriority = task.Priority;
+
+            // Başka bir kullanıcının görevi güncellemesini simüle eder.
+            await _context.Tasks
+                .Where(x => x.Id == id)
+                .ExecuteUpdateAsync(setters => setters
+                .SetProperty(x => x.Priority, x => x.Priority + 1));
+
+            // Kullanıcı A eski veri üzerinden değişiklik yapar.
+            task.Priority = originalPriority + 2;
+
+            try
+            {
+                await _context.SaveChangesAsync();  // Eski RowVersion ile güncellemeyi dener.
+
+                return new
+                {
+                    Success = true,
+                    Message = "Görev güncellendi."
+                };
+            }
+            catch (DbUpdateConcurrencyException ex)
+            {
+
+                // Veritabanındaki güncel kaydı getirir.
+                var databaseValues = await ex.Entries[0]
+                    .GetDatabaseValuesAsync();
+
+                // Veritabanındaki güncel değerleri alır.
+                var currentPriority = databaseValues?.GetValue<int>(nameof(TaskModel.Priority));
+
+                var currentVersion = databaseValues?.GetValue<byte[]>(nameof(TaskModel.RowVersion));
+
+                _context.ChangeTracker.Clear(); // Eski entity takibini temizler.
+
+                await ClearTaskCacheAsync();  // Yapılan güncelleme nedeniyle cache'i temizler.
+
+                return new
+                {
+                    Success = false,
+                    TaskId = id,
+                    OriginalPriority = originalPriority,
+                    AttemptedPriority = originalPriority + 2,
+                    DatabasePriority = currentPriority,
+                    OriginalRowVersion = originalVersion,
+                    DatabaseRowVersion = currentVersion is null
+                ? null
+                : Convert.ToHexString(currentVersion),
+                    Message = "Görev başka bir kullanıcı tarafından değiştirilmiş."
+                };
+            }
+        }
     }
 }
