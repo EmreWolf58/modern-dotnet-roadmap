@@ -1100,5 +1100,33 @@ namespace TaskManagement.Api.Services
                 AffectedRows = affectedRows
             };
         }
+
+        // Hafta 8 - Gün 5: Veri döndüren Stored Procedure örneği.
+        public async Task<List<TaskDto>> GetTasksByStoredProcedureExp(int userId)
+        {
+            var tasks = await _context.Tasks
+                .FromSql($"EXEC dbo.usp_GetTasksByUserId @UserId = {userId}")
+                .AsNoTracking()// Entity takibini kapatır.
+                .ToListAsync();// Stored Procedure'ü çalıştırır.
+
+            return _mapper.Map<List<TaskDto>>(tasks);
+        }
+
+
+        // Hafta 8 - Gün 5: Veri değiştiren Stored Procedure örneği.
+        public async Task<int> UpdateTaskPriorityByStoredProcedureExp(
+            int id, int priority)
+        {
+            // Stored Procedure'ü parametreli olarak çalıştırır.
+            var affectedRows = await _context.Database.ExecuteSqlAsync(
+                $"EXEC dbo.usp_UpdateTaskPriority @TaskId = {id}, @Priority = {priority}");
+
+            if (affectedRows > 0)
+            {
+                await ClearTaskCacheAsync(); // Güncelleme sonrası cache'i temizler.
+            }
+
+            return affectedRows; // Etkilenen kayıt sayısını döndürür.
+        }
     }
 }

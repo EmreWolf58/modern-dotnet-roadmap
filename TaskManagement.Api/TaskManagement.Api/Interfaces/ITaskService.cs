@@ -52,6 +52,12 @@ namespace TaskManagement.Api.Interfaces
 
         // Hafta 8 - Gün 4: Raw SQL veri değiştirme işlemleri.
         Task<object> ExecuteSqlExp(int id, int operation);
+
+        // Hafta 8 - Gün 5: Stored Procedure ile görevleri getirir.
+        Task<List<TaskDto>> GetTasksByStoredProcedureExp(int userId);
+
+        // Hafta 8 - Gün 5: Stored Procedure ile görev günceller.
+        Task<int> UpdateTaskPriorityByStoredProcedureExp(int id, int priority);
     }
 }
 /*

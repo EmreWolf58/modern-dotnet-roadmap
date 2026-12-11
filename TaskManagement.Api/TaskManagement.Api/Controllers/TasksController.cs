@@ -407,5 +407,35 @@ namespace TaskManagement.Api.Controllers
 
             return Ok(result);
         }
+
+        // Hafta 8 - Gün 5: Stored Procedure sorgulama endpoint'i.
+        [HttpGet("stored-procedure-example")]
+        public async Task<IActionResult> StoredProcedureExample(int userId)
+        {
+            // Kullanıcının görevlerini Stored Procedure üzerinden getirir.
+            var result = await _taskServices
+                .GetTasksByStoredProcedureExp(userId);
+
+            return Ok(result);
+        }
+
+        // Hafta 8 - Gün 5: Stored Procedure güncelleme endpoint'i.
+        [HttpPut("{id}/stored-procedure-example")]
+        public async Task<IActionResult> UpdateStoredProcedureExample(int id, [FromQuery] int priority)
+        {
+            // Stored Procedure üzerinden görevi günceller.
+            var affectedRows = await _taskServices.UpdateTaskPriorityByStoredProcedureExp(id, priority);
+
+            if (affectedRows == 0)
+            {
+                return NotFound("Güncellenecek görev bulunamadı.");
+            }
+
+            return Ok(new
+            {
+                Success = true,
+                AffectedRows = affectedRows
+            });
+        }
     }
 }
