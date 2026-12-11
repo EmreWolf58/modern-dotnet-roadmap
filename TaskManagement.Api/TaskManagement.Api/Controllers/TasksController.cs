@@ -390,5 +390,22 @@ namespace TaskManagement.Api.Controllers
 
             return Ok(result);
         }
+
+
+        // Hafta 8 - Gün 4: ExecuteSql test endpoint'i.
+        [HttpPost("execute-sql-example")]
+        public async Task<IActionResult> ExecuteSqlExample([FromQuery] int id, [FromQuery] int operation = 1)
+        {
+            // Geçersiz işlem seçilmesini engeller.
+            if (operation < 1 || operation > 3)
+            {
+                return BadRequest("Operation değeri 1, 2 veya 3 olmalıdır.");
+            }
+
+            // Seçilen SQL işlemini çalıştırır.
+            var result = await _taskServices.ExecuteSqlExp(id, operation);
+
+            return Ok(result);
+        }
     }
 }

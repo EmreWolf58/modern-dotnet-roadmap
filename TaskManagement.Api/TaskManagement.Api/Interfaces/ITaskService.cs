@@ -49,6 +49,9 @@ namespace TaskManagement.Api.Interfaces
 
         // Hafta 8 - Gün 3: Raw SQL sorgulama örneği.
         Task<object> RawSqlExp(int userId, int method);
+
+        // Hafta 8 - Gün 4: Raw SQL veri değiştirme işlemleri.
+        Task<object> ExecuteSqlExp(int id, int operation);
     }
 }
 /*

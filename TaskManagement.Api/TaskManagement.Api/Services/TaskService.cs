@@ -1016,5 +1016,89 @@ namespace TaskManagement.Api.Services
                 Tasks = result
             };
         }
+
+        // Hafta 8 - Gün 4: ExecuteSql ile veri değiştirme işlemleri.
+        public async Task<object> ExecuteSqlExp(int id, int operation)
+        {
+            int affectedRows;
+            string operationName;
+
+            switch (operation)
+            {
+                case 1:
+
+                    // Kullanıcının var olup olmadığını kontrol eder.
+                    var userExists = await _context.Users
+                        .AnyAsync(x => x.Id == id);
+
+                    if (!userExists)
+                    {
+                        return new
+                        {
+                            Success = false,
+                            Message = "Kullanıcı bulunamadı."
+                        };
+                    }
+
+                    operationName = "INSERT";
+                    string title = "ExecuteSql Test";
+                    string description = "Raw SQL ile oluşturuldu.";
+
+                    // ExecuteSqlAsync ile yeni görev ekler.
+                    affectedRows = await _context.Database.ExecuteSqlAsync($@"
+                        INSERT INTO Tasks
+                        (
+                            Title, Description, CreatedAt,
+                            IsCompleted, IsDeleted, Priority, UserId
+                        )
+                        VALUES
+                        (
+                            {title}, {description}, {DateTime.Now},
+                            0, 0, 1, {id}
+                     )");
+                    break;
+
+                case 2:
+
+                    operationName = "UPDATE";
+
+                    // ExecuteSqlInterpolatedAsync ile önceliği artırır.
+                    affectedRows = await _context.Database
+                        .ExecuteSqlInterpolatedAsync($@"
+                    UPDATE Tasks
+                    SET Priority = Priority + 1
+                    WHERE Id = {id} AND IsDeleted = 0");
+                    break;
+
+                case 3:
+
+                    operationName = "SOFT DELETE";
+
+                    // ExecuteSqlRawAsync ile görevi pasif hale getirir.
+                    affectedRows = await _context.Database.ExecuteSqlRawAsync(
+                    @"UPDATE Tasks
+                      SET IsDeleted = 1, DeletedDate = {0}
+                      WHERE Id = {1} AND IsDeleted = 0",
+                    DateTime.Now,
+                    id);
+                    break;
+
+                default:
+                    throw new ArgumentException("Geçersiz işlem");
+            }
+
+            // Veri değiştiyse mevcut görev cache'lerini temizler.
+            if (affectedRows > 0)
+            {
+                await ClearTaskCacheAsync();
+            }
+
+            return new
+            {
+                Success = affectedRows > 0,
+                Operation = operationName,
+                AffectedRows = affectedRows
+            };
+        }
     }
 }
