@@ -61,8 +61,11 @@ namespace TaskManagement.Api.Interfaces
     }
 }
 /*
- Burada ITaskService şunu söylüyor: 
+ ITaskService, görev işlemlerinin sözleşmesini tanımlar.
 
- Yani kim ITaskService kullanıyorsa bu 5 metodu sağlamak zorunda.
+ Bu interface'i uygulayan sınıflar, tanımlanan metotların
+ implementasyonlarını sağlamak zorundadır.
 
- */
+ Interface'i kullanan sınıfların ise işlemlerin
+ nasıl gerçekleştirildiğini bilmesine gerek yoktur.
+*/

@@ -65,7 +65,7 @@ namespace TaskManagement.Api.Controllers
 
         [HttpGet("{id}")]
         [EnableRateLimiting("sliding")]
-        public async Task<ActionResult<ApiResponse<List<TaskDto>>>> GetById(int id)
+        public async Task<ActionResult<ApiResponse<TaskDto>>> GetById(int id)
         {
             _logger.LogInformation("Task detayı istendi. TaskId: {TaskId}", id);
             var task = await _taskServices.GetByIdAsync(id);
@@ -112,7 +112,7 @@ namespace TaskManagement.Api.Controllers
             _logger.LogInformation("Task Güncellendi. TaskId: {TaskId}", id);
             var response = ApiResponse<TaskDto>.CreateSuccess(result, "Task başarıyla güncellendi.");
 
-            return Ok(response); //204 e karşılık geliyor
+            return Ok(response); //HTTP 200 OK döndürür.
         }
 
         [ServiceFilter(typeof(ResultLoggingFilter))]// test için eklendi.
