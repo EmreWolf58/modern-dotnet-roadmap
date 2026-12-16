@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using TaskManagement.Api.Model;
-using TaskManagement.Api.Model.TaskModels;
+using TaskManagement.Domain.Entities;
 using TaskManagement.Api.Data.Configurations;
 
 namespace TaskManagement.Api.Data

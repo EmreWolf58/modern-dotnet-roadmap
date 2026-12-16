@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using TaskManagement.Api.Model;
+using TaskManagement.Domain.Entities;
 
 namespace TaskManagement.Api.Data.Configurations
 {

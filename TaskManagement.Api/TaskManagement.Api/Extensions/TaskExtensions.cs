@@ -1,5 +1,5 @@
 ﻿
-using TaskManagement.Api.Model.TaskModels;
+using TaskManagement.Domain.Entities;
 
 namespace TaskManagement.Api.Extensions
 {

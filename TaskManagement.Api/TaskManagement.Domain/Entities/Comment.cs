@@ -1,6 +1,4 @@
-﻿using TaskManagement.Api.Model.TaskModels;
-
-namespace TaskManagement.Api.Model
+﻿namespace TaskManagement.Domain.Entities
 {
     public class Comment
     {

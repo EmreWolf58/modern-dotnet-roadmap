@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using TaskManagement.Api.DTOS;
-using TaskManagement.Api.Model.TaskModels;
+using TaskManagement.Domain.Entities;
 using TaskManagement.Api.Interfaces;
 using Microsoft.Extensions.Options;
 using TaskManagement.Api.Settings;
@@ -12,7 +12,6 @@ using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.EntityFrameworkCore;
 using TaskManagement.Api.Data;
 using AutoMapper.QueryableExtensions;
-using TaskManagement.Api.Model;
 using System.Diagnostics; // Stopwatch ile süre ölçmemizi sağlar.
 
 namespace TaskManagement.Api.Services

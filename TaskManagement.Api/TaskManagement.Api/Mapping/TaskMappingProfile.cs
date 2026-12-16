@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using TaskManagement.Api.DTOS;
-using TaskManagement.Api.Model.TaskModels;
-using TaskManagement.Api.Model;
+using TaskManagement.Domain.Entities;
 
 namespace TaskManagement.Api.Mapping
 {

@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System.Reflection.Emit;
-using TaskManagement.Api.Model;
+using TaskManagement.Domain.Entities;
 
 
 namespace TaskManagement.Api.Data.Configurations

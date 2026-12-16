@@ -4,14 +4,14 @@ using Microsoft.AspNetCore.RateLimiting;
 using TaskManagement.Api.DTOS;
 using TaskManagement.Api.Filters;
 using TaskManagement.Api.Interfaces;
-using TaskManagement.Api.Model;
 using TaskManagement.Api.ModelBinders;
 using TaskManagement.Api.Responses;
 using Microsoft.AspNetCore.OutputCaching;
 using System.Text.Json;
 using TaskManagement.Api.Data;
-using TaskManagement.Api.Model.TaskModels;
 using Microsoft.EntityFrameworkCore;
+using TaskManagement.Domain.Entities;
+using TaskManagement.Api.Model;
 
 namespace TaskManagement.Api.Controllers
 {

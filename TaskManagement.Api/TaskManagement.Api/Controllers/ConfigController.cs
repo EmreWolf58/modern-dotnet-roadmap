@@ -3,7 +3,7 @@ using Microsoft.Extensions.Options;
 using TaskManagement.Api.Settings;
 using TaskManagement.Api.DTOS;
 using TaskManagement.Api.Helpers;
-using TaskManagement.Api.Model.TaskModels;
+using TaskManagement.Domain.Entities;
 
 namespace TaskManagement.Api.Controllers
 {

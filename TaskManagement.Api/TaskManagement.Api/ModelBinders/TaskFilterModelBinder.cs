@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc.ModelBinding;
 using System.Globalization;
+using TaskManagement.Domain.Entities;
 using TaskManagement.Api.Model;
 
 namespace TaskManagement.Api.ModelBinders

@@ -1,4 +1,4 @@
-﻿namespace TaskManagement.Api.Model.TaskModels
+﻿namespace TaskManagement.Domain.Entities
 {
     public class TaskModel
     {
