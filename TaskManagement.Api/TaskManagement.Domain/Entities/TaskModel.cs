@@ -1,12 +1,13 @@
 ﻿using TaskManagement.Domain.Common;
+using TaskManagement.Domain.ValueObjects;
 
 namespace TaskManagement.Domain.Entities
 {
     public class TaskModel: BaseEntity
     {
-        public string Title { get; set; } = string.Empty;
+        public string Title { get; private set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
-        public bool IsCompleted { get; set; }
+        public bool IsCompleted { get; private set; }
         public DateTime CreatedDate { get; set; }
         public bool IsDeleted { get; set; }
         public DateTime? DeletedDate { get; set; }
@@ -18,5 +19,21 @@ namespace TaskManagement.Domain.Entities
 
         public byte[] RowVersion { get; set; } = null!; // Kaydın versiyon bilgisini tutar.
         //Bu property'ye manuel olarak değer atamayacağız. SQL Server yönetecek.
+
+        public void ChangeTitle(string title)
+        {
+            var taskTitle = new TaskTitle(title);
+            Title = taskTitle.Value;
+        }
+        // Görevi tamamlandı olarak işaretler.
+        public void Complete()
+        {
+            IsCompleted = true;
+        }
+        // Görevi tekrar açar.
+        public void ReOpen()
+        {
+            IsCompleted = false;
+        }
     }
 }

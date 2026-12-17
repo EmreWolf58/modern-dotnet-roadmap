@@ -176,7 +176,6 @@ namespace TaskManagement.Api.Services
         {
             var task = _mapper.Map<TaskModel>(createTaskDto);
 
-            task.IsCompleted = false;
             task.CreatedDate = DateTime.Now;
             task.UserId = _currentUserService.UserId;
 
@@ -455,7 +454,7 @@ namespace TaskManagement.Api.Services
 
             Console.WriteLine(_context.Entry(task).State);
 
-            task.Title = "No Tracking Test";
+            task.ChangeTitle("No Tracking Test");
 
             Console.WriteLine(_context.Entry(task).State);
 
@@ -854,14 +853,16 @@ namespace TaskManagement.Api.Services
             try
             {
                 // Yeni görev oluşturur.
+                // Yeni görev oluşturur.
                 var task = new TaskModel
                 {
-                    Title = "Transaction Test",
                     Description = "Transaction öğreniyorum.",
                     CreatedDate = DateTime.Now,
-                    UserId = userId,
-                    IsCompleted = false
+                    UserId = userId
                 };
+
+                task.ChangeTitle("Transaction Test");
+                task.ReOpen();
 
                 _context.Tasks.Add(task);// Görevi eklenmek üzere işaretler.
                 await _context.SaveChangesAsync();// Görevi veritabanına gönderir.

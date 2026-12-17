@@ -60,7 +60,7 @@ namespace TaskManagement.Api.Data.Configurations
             */
 
             // Seed Data
-            builder.HasData(new TaskModel
+            builder.HasData(new
             {
                 Id = 1,
                 Title = "Master EF Core",
@@ -68,11 +68,11 @@ namespace TaskManagement.Api.Data.Configurations
                 IsCompleted = false,
                 CreatedDate = new DateTime(2026, 9, 22),
                 IsDeleted = false,
-                DeletedDate = null,
+                DeletedDate = (DateTime?)null,
                 Priority = 1,
                 UserId = 1
             },
-            new TaskModel
+            new
             {
                 Id = 2,
                 Title = "Learn Migrations",
@@ -80,7 +80,7 @@ namespace TaskManagement.Api.Data.Configurations
                 IsCompleted = false,
                 CreatedDate = new DateTime(2026, 9, 22),
                 IsDeleted = false,
-                DeletedDate = null,
+                DeletedDate = (DateTime?)null,
                 Priority = 2,
                 UserId = 1
             });
