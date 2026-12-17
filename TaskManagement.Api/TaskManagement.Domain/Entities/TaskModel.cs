@@ -1,8 +1,9 @@
-﻿namespace TaskManagement.Domain.Entities
+﻿using TaskManagement.Domain.Common;
+
+namespace TaskManagement.Domain.Entities
 {
-    public class TaskModel
+    public class TaskModel: BaseEntity
     {
-        public int Id { get; set; }
         public string Title { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
         public bool IsCompleted { get; set; }

@@ -1,8 +1,9 @@
-﻿namespace TaskManagement.Domain.Entities
+﻿using TaskManagement.Domain.Common;
+
+namespace TaskManagement.Domain.Entities
 {
-    public class Tag
+    public class Tag: BaseEntity
     {
-        public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
         public virtual ICollection<TaskModel> Tasks { get; set; } = new List<TaskModel>();
     }

@@ -1,4 +1,4 @@
-﻿namespace TaskManagement.Api.Model
+﻿namespace TaskManagement.Domain.Enums
 {
     public enum TaskEnum
     {

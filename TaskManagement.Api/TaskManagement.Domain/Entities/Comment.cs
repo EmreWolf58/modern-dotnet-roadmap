@@ -1,8 +1,9 @@
-﻿namespace TaskManagement.Domain.Entities
+﻿using TaskManagement.Domain.Common;
+
+namespace TaskManagement.Domain.Entities
 {
-    public class Comment
+    public class Comment:BaseEntity
     {
-        public int Id { get; set; }
         public string Content { get; set; } = string.Empty;
         public DateTime CreatedDate { get; set; }
         public int TaskId { get; set; }
