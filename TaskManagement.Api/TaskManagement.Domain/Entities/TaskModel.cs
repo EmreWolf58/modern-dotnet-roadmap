@@ -1,5 +1,6 @@
 ﻿using TaskManagement.Domain.Common;
 using TaskManagement.Domain.ValueObjects;
+using TaskManagement.Domain.Exceptions;
 
 namespace TaskManagement.Domain.Entities
 {
@@ -22,18 +23,29 @@ namespace TaskManagement.Domain.Entities
 
         public void ChangeTitle(string title)
         {
+            EnsureNotDeleted();
+
             var taskTitle = new TaskTitle(title);
             Title = taskTitle.Value;
         }
         // Görevi tamamlandı olarak işaretler.
         public void Complete()
         {
+            EnsureNotDeleted();
             IsCompleted = true;
         }
         // Görevi tekrar açar.
         public void ReOpen()
         {
+            EnsureNotDeleted();
             IsCompleted = false;
+        }
+        private void EnsureNotDeleted()
+        {
+            if (IsDeleted)
+            {
+                throw new DomainException("Silinmiş görev üzerinde değişiklik yapılamaz.");
+            }
         }
     }
 }

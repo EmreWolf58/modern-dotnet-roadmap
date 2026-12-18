@@ -1,4 +1,5 @@
 ﻿using TaskManagement.Api.Responses;
+using TaskManagement.Domain.Exceptions;
 
 namespace TaskManagement.Api.Middlewares
 {
@@ -13,7 +14,8 @@ namespace TaskManagement.Api.Middlewares
             _logger = logger;
         }
 
-        public async Task InvokeAsync (HttpContext context)// InvokeAsync metodu, middleware'in çalıştırılmasını sağlayan asenkron bir metottur.
+        // InvokeAsync metodu, middleware'in çalıştırılmasını sağlayan asenkron bir metottur.
+        public async Task InvokeAsync(HttpContext context)
         {
             try
             {
@@ -21,21 +23,49 @@ namespace TaskManagement.Api.Middlewares
             }
             catch (Exception exception)
             {
-                _logger.LogError(exception, "Beklenmeyen hata oluştu. Path: {Path}", context.Request.Path);
                 if (context.Response.HasStarted)
                 {
                     throw;
                 }
+
+                // Exception türüne göre HTTP durum kodunu belirler.
+                var statusCode = exception switch
+                {
+                    DomainException => StatusCodes.Status400BadRequest,
+                    _ => StatusCodes.Status500InternalServerError
+                };
+
+                // Exception türüne göre hata mesajını belirler.
+                var message = exception switch
+                {
+                    DomainException => exception.Message,
+                    _ => "Beklenmeyen bir hata oluştu."
+                };
+
+                // Exception türüne göre loglama yapar.
+                if (exception is DomainException)
+                {
+                    _logger.LogWarning(exception,
+                        "İş kuralı ihlali. Path: {Path}", context.Request.Path);
+                }
+                else
+                {
+                    _logger.LogError(exception,
+                        "Beklenmeyen hata oluştu. Path: {Path}", context.Request.Path);
+                }
+
                 context.Response.Clear();
-                context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+                context.Response.StatusCode = statusCode;
                 context.Response.ContentType = "application/json";
+
                 var response = new ApiErrorResponse
                 {
-                    Message= "Beklenmeyen bir hata oluştu.",
-                    StatusCode=StatusCodes.Status500InternalServerError,
+                    Message = message,
+                    StatusCode = statusCode,
                     Path = context.Request.Path,
                     TraceId = context.TraceIdentifier,
                 };
+
                 await context.Response.WriteAsJsonAsync(response);
             }
         }

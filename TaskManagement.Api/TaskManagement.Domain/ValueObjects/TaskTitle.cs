@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TaskManagement.Domain.Exceptions;
 
 namespace TaskManagement.Domain.ValueObjects
 {
@@ -14,7 +15,7 @@ namespace TaskManagement.Domain.ValueObjects
         {
             if (string.IsNullOrWhiteSpace(value))
             {
-                throw new ArgumentException("Görev başlığı boş olamaz.");
+                throw new DomainException("Görev başlığı boş olamaz.");
             }
             Value = value;
         }
