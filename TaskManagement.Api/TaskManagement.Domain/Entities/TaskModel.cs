@@ -13,7 +13,7 @@ namespace TaskManagement.Domain.Entities
         public bool IsDeleted { get; set; }
         public DateTime? DeletedDate { get; set; }
         public int Priority { get; set; }
-        public int UserId { get; set; }
+        public int UserId { get; private set; }
         public virtual User User { get; set; } = null!; // İlişkili kullanıcıyı temsil eder.
         public virtual ICollection<Comment> Comments { get; set; } = new List<Comment>();  // Göreve ait yorumları temsil eder.
         public virtual ICollection<Tag> Tags { get; set; } = new List<Tag>();  // Göreve ait etiketleri temsil eder.
@@ -46,6 +46,20 @@ namespace TaskManagement.Domain.Entities
             {
                 throw new DomainException("Silinmiş görev üzerinde değişiklik yapılamaz.");
             }
+        }
+        public void AssingTo(int userId)
+        {
+            EnsureNotDeleted();
+
+            if (IsCompleted)
+            {
+                throw new DomainException("Tamamlanmış görev başka bir kullanıcıya atanamaz.");
+            }
+            if(userId <= 0)
+            {
+                throw new DomainException("Geçersiz kullanıcı kimliği.");
+            }
+            UserId = userId;
         }
     }
 }

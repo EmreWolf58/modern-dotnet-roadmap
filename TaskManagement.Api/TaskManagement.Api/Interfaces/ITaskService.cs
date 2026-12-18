@@ -58,6 +58,8 @@ namespace TaskManagement.Api.Interfaces
 
         // Hafta 8 - Gün 5: Stored Procedure ile görev günceller.
         Task<int> UpdateTaskPriorityByStoredProcedureExp(int id, int priority);
+
+        Task<bool> AssignTaskAsync(int taskId,int userId,CancellationToken cancellationToken = default);
     }
 }
 /*

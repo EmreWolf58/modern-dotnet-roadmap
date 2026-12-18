@@ -13,6 +13,7 @@ using Microsoft.EntityFrameworkCore;
 using TaskManagement.Api.Data;
 using AutoMapper.QueryableExtensions;
 using System.Diagnostics; // Stopwatch ile süre ölçmemizi sağlar.
+using TaskManagement.Domain.Services;
 
 namespace TaskManagement.Api.Services
 {
@@ -28,6 +29,7 @@ namespace TaskManagement.Api.Services
         private readonly object _cacheLock = new();
         private readonly AppDbContext _context;
         private readonly ICurrentUserService _currentUserService;
+        private readonly TaskAssignmentService _taskAssignmentService;
 
         // Hafta 7 - Gün 4: Senkron derlenmiş sorgu.
         private static readonly Func<AppDbContext, int, TaskModel?> //iki parametre alan ve bir TaskModel döndüren bir delegate oluşturduk.
@@ -45,7 +47,7 @@ namespace TaskManagement.Api.Services
                 .FirstOrDefault(x => x.Id == id && !x.IsDeleted)
             ); //Nasıl kullanılır? : var task = await _compiledGetTaskByIdAsync(_context, 1);
 
-        public TaskService(IOptions<ApplicationSettings> settings, IMapper mapper, TaskEventPublisher taskEventPublisher, IMemoryCache memoryCache, ILogger<TaskService> logger, IOutputCacheStore outputCacheStore, AppDbContext context, ICurrentUserService currentUserService)
+        public TaskService(IOptions<ApplicationSettings> settings, IMapper mapper, TaskEventPublisher taskEventPublisher, IMemoryCache memoryCache, ILogger<TaskService> logger, IOutputCacheStore outputCacheStore, AppDbContext context, ICurrentUserService currentUserService, TaskAssignmentService taskAssignmentService)
         {
             _settings = settings.Value;
             _mapper = mapper;
@@ -55,6 +57,7 @@ namespace TaskManagement.Api.Services
             _outputCacheStore = outputCacheStore;
             _context = context;
             _currentUserService = currentUserService;
+            _taskAssignmentService = taskAssignmentService;
         }
 
         public async Task<PagedResponse<TaskDto>> GetAllAsync (TaskQuery query)
@@ -177,7 +180,7 @@ namespace TaskManagement.Api.Services
             var task = _mapper.Map<TaskModel>(createTaskDto);
 
             task.CreatedDate = DateTime.Now;
-            task.UserId = _currentUserService.UserId;
+            task.AssingTo(_currentUserService.UserId);
 
             await _context.Tasks.AddAsync(task,cancellationToken);
 
@@ -857,9 +860,9 @@ namespace TaskManagement.Api.Services
                 var task = new TaskModel
                 {
                     Description = "Transaction öğreniyorum.",
-                    CreatedDate = DateTime.Now,
-                    UserId = userId
+                    CreatedDate = DateTime.Now
                 };
+                task.AssingTo(userId);
 
                 task.ChangeTitle("Transaction Test");
                 task.ReOpen();
@@ -1127,6 +1130,38 @@ namespace TaskManagement.Api.Services
             }
 
             return affectedRows; // Etkilenen kayıt sayısını döndürür.
+        }
+
+        // Mevcut görevi başka bir kullanıcıya atar.
+        public async Task<bool> AssignTaskAsync(int taskId, int userId, CancellationToken cancellationToken = default)
+        {
+            var task = await _context.Tasks
+                .FirstOrDefaultAsync(x => x.Id == taskId, cancellationToken);
+
+            if (task == null)
+            {
+                return false;
+            }
+
+            var user = await _context.Users.FirstOrDefaultAsync(x => x.Id == userId, cancellationToken);
+
+            if(user == null)
+            {
+                return false;
+            }
+
+            // Kullanıcının tamamlanmamış görevlerini sayar.
+            var activatedTaskCount = await _context.Tasks
+                .CountAsync(x => x.UserId == userId &&
+                !x.IsCompleted &&
+                !x.IsDeleted, cancellationToken);
+
+            // Atama işlemini Domain Service üzerinden gerçekleştirir.
+            _taskAssignmentService.Assign(task, user, activatedTaskCount);
+
+            await _context.SaveChangesAsync(cancellationToken);
+
+            return true;
         }
     }
 }

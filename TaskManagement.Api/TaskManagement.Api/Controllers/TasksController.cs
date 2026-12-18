@@ -438,5 +438,18 @@ namespace TaskManagement.Api.Controllers
                 AffectedRows = affectedRows
             });
         }
+
+        [HttpPatch("{taskId}/assign/{userId}")]
+        public async Task<IActionResult> AssingTask(int taskId, int userId, CancellationToken cancellationToken)
+        {
+            var result = await _taskServices.AssignTaskAsync(taskId, userId, cancellationToken);
+
+            if (!result)
+            {
+                return NotFound("Görev veya kullanıcı bulunamadı.");
+            }
+
+            return NoContent();
+        }
     }
 }

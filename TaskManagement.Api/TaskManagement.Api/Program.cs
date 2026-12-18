@@ -30,6 +30,7 @@ using TaskManagement.Api.Validators;
 using Microsoft.EntityFrameworkCore;
 using TaskManagement.Api.Data;
 using static System.Net.WebRequestMethods;
+using TaskManagement.Domain.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 /*
@@ -138,6 +139,8 @@ builder.Services
 
 builder.Services.AddValidatorsFromAssemblyContaining<CreateTaskDtoValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<UpdateTaskDtoValidator>();
+
+builder.Services.AddScoped<TaskAssignmentService>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
