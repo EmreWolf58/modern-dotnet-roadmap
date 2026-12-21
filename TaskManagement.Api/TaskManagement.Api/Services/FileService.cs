@@ -1,4 +1,4 @@
-﻿using TaskManagement.Api.DTOS;
+﻿using TaskManagement.Application.DTOs;
 using TaskManagement.Api.Interfaces;
 
 namespace TaskManagement.Api.Services
