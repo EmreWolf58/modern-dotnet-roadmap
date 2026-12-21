@@ -1,7 +1,7 @@
-﻿using TaskManagement.Api.DTOS;
-using TaskManagement.Api.Responses;
+﻿using TaskManagement.Application.DTOs;
+using TaskManagement.Application.Responses;
 
-namespace TaskManagement.Api.Interfaces
+namespace TaskManagement.Application.Interfaces
 {
     public interface ITaskService
     {

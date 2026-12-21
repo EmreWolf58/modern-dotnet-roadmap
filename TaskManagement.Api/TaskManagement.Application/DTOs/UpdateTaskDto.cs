@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace TaskManagement.Api.DTOS
+namespace TaskManagement.Application.DTOs
 {
     public record UpdateTaskDto
     {

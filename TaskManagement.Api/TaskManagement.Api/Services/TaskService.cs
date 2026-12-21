@@ -1,12 +1,12 @@
 ﻿using Microsoft.AspNetCore.Mvc.ViewFeatures;
-using TaskManagement.Api.DTOS;
+using TaskManagement.Application.DTOs;
 using TaskManagement.Domain.Entities;
-using TaskManagement.Api.Interfaces;
+using TaskManagement.Application.Interfaces;
 using Microsoft.Extensions.Options;
 using TaskManagement.Api.Settings;
 using AutoMapper;
 using TaskManagement.Api.Events;
-using TaskManagement.Api.Responses;
+using TaskManagement.Application.Responses;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.EntityFrameworkCore;

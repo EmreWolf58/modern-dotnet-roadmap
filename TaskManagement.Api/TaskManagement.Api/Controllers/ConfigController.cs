@@ -4,6 +4,9 @@ using TaskManagement.Api.Settings;
 using TaskManagement.Api.DTOS;
 using TaskManagement.Api.Helpers;
 using TaskManagement.Domain.Entities;
+using TaskManagement.Application.Interfaces;
+using TaskManagement.Application.DTOs;
+using TaskManagement.Application.Responses;
 
 namespace TaskManagement.Api.Controllers
 {

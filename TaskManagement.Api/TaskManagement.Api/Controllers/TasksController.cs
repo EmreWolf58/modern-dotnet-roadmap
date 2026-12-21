@@ -13,6 +13,9 @@ using Microsoft.EntityFrameworkCore;
 using TaskManagement.Domain.Entities;
 using TaskManagement.Api.Model;
 using TaskManagement.Domain.Enums;
+using TaskManagement.Application.Interfaces;
+using TaskManagement.Application.DTOs;
+using TaskManagement.Application.Responses;
 
 namespace TaskManagement.Api.Controllers
 {

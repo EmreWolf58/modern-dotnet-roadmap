@@ -2,6 +2,9 @@
 using System.Net.Http.Json;
 using TaskManagement.Api.DTOS;
 using TaskManagement.Api.Interfaces;
+using TaskManagement.Application.Interfaces;
+using TaskManagement.Application.DTOs;
+using TaskManagement.Application.Responses;
 
 namespace TaskManagement.Api.Controllers
 {

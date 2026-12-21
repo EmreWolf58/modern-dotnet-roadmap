@@ -1,5 +1,8 @@
 ﻿using System.Security.Claims;
 using TaskManagement.Api.Interfaces;
+using TaskManagement.Application.Interfaces;
+using TaskManagement.Application.DTOs;
+using TaskManagement.Application.Responses;
 
 namespace TaskManagement.Api.Services
 {

@@ -1,6 +1,6 @@
-﻿using TaskManagement.Api.DTOS;
+﻿using TaskManagement.Application.DTOs;
 
-namespace TaskManagement.Api.Interfaces
+namespace TaskManagement.Application.Interfaces
 {
     public interface IExternalTodoService
     {

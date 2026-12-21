@@ -31,6 +31,9 @@ using Microsoft.EntityFrameworkCore;
 using TaskManagement.Api.Data;
 using static System.Net.WebRequestMethods;
 using TaskManagement.Domain.Services;
+using TaskManagement.Application.Interfaces;
+using TaskManagement.Application.DTOs;
+using TaskManagement.Application.Responses;
 
 var builder = WebApplication.CreateBuilder(args);
 /*

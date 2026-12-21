@@ -5,6 +5,9 @@ using System.Security.Claims;
 using System.Text;
 using TaskManagement.Api.Interfaces;
 using TaskManagement.Api.Model.JwtSettingsModel;
+using TaskManagement.Application.Interfaces;
+using TaskManagement.Application.DTOs;
+using TaskManagement.Application.Responses;
 
 namespace TaskManagement.Api.Services
 {

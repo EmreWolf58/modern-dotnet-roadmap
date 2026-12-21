@@ -1,6 +1,6 @@
 ﻿using System.Security.Claims;
 
-namespace TaskManagement.Api.Interfaces
+namespace TaskManagement.Application.Interfaces
 {
     public interface IJwtService
     {

@@ -1,4 +1,4 @@
-﻿namespace TaskManagement.Api.DTOS
+﻿namespace TaskManagement.Application.DTOs
 {
     public class TaskFilterQuery
     {

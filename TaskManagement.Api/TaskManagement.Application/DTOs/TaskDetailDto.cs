@@ -1,4 +1,4 @@
-﻿namespace TaskManagement.Api.DTOS
+﻿namespace TaskManagement.Application.DTOs
 {
     // Task'ın ilişkili verileriyle birlikte
     // dışarıya dönülmesini sağlayan DTO.

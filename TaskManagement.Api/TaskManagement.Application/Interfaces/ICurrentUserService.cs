@@ -1,4 +1,4 @@
-﻿namespace TaskManagement.Api.Interfaces
+﻿namespace TaskManagement.Application.Interfaces
 {
     public interface ICurrentUserService
     {

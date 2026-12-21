@@ -1,4 +1,4 @@
-﻿namespace TaskManagement.Api.Responses
+﻿namespace TaskManagement.Application.Responses
 {
     public class PagedResponse<T>
     {

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations; //Required, MinLength ve MaxLength gibi validation attribute’larının bulunduğu namespace’tir.
 
-namespace TaskManagement.Api.DTOS
+namespace TaskManagement.Application.DTOs
 {
     public record CreateTaskDto
     {
