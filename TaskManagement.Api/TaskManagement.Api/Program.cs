@@ -20,7 +20,7 @@ using TaskManagement.Api.Events;
 using TaskManagement.Api.Filters;
 using TaskManagement.Api.HealthChecks;
 using TaskManagement.Api.Interfaces;
-using TaskManagement.Api.Mapping;
+using TaskManagement.Application.Mapping;
 using TaskManagement.Api.Middlewares;
 using TaskManagement.Api.Model.JwtSettingsModel;
 using TaskManagement.Api.Responses;
