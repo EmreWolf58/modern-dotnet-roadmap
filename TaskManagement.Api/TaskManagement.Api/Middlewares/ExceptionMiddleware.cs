@@ -1,5 +1,6 @@
 ﻿using TaskManagement.Api.Responses;
 using TaskManagement.Domain.Exceptions;
+using TaskManagement.Application.Exceptions;
 
 namespace TaskManagement.Api.Middlewares
 {
@@ -32,6 +33,7 @@ namespace TaskManagement.Api.Middlewares
                 var statusCode = exception switch
                 {
                     DomainException => StatusCodes.Status400BadRequest,
+                    NotFoundException => StatusCodes.Status404NotFound,
                     _ => StatusCodes.Status500InternalServerError
                 };
 
@@ -39,6 +41,7 @@ namespace TaskManagement.Api.Middlewares
                 var message = exception switch
                 {
                     DomainException => exception.Message,
+                    NotFoundException => exception.Message,
                     _ => "Beklenmeyen bir hata oluştu."
                 };
 
@@ -47,6 +50,10 @@ namespace TaskManagement.Api.Middlewares
                 {
                     _logger.LogWarning(exception,
                         "İş kuralı ihlali. Path: {Path}", context.Request.Path);
+                }
+                else if(exception is NotFoundException)
+                {
+                    _logger.LogWarning(exception, "Kayıt bulunamadı. Path: {Path}", context.Request.Path);
                 }
                 else
                 {

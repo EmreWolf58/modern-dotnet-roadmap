@@ -26,7 +26,7 @@ using TaskManagement.Api.Model.JwtSettingsModel;
 using TaskManagement.Api.Responses;
 using TaskManagement.Api.Services;
 using TaskManagement.Api.Settings;
-using TaskManagement.Api.Validators;
+using TaskManagement.Application.Validators;
 using Microsoft.EntityFrameworkCore;
 using TaskManagement.Api.Data;
 using static System.Net.WebRequestMethods;

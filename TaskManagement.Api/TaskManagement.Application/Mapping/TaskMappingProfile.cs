@@ -1,11 +1,10 @@
 ﻿using AutoMapper;
-using TaskManagement.Api.DTOS;
 using TaskManagement.Domain.Entities;
 using TaskManagement.Application.Interfaces;
 using TaskManagement.Application.DTOs;
 using TaskManagement.Application.Responses;
 
-namespace TaskManagement.Api.Mapping
+namespace TaskManagement.Application.Mapping
 {
     public class TaskMappingProfile : Profile //profile: Bu sınıfın içinde mapping kuralları bulunuyor. demek
     {
