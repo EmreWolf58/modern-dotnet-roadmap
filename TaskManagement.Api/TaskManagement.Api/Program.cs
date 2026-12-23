@@ -26,13 +26,14 @@ using TaskManagement.Api.Responses;
 using TaskManagement.Api.Services;
 using TaskManagement.Api.Settings;
 using Microsoft.EntityFrameworkCore;
-using TaskManagement.Api.Data;
+using TaskManagement.Infrastructure.Data;
 using static System.Net.WebRequestMethods;
 using TaskManagement.Domain.Services;
 using TaskManagement.Application.Interfaces;
 using TaskManagement.Application.DTOs;
 using TaskManagement.Application.Responses;
 using TaskManagement.Application;
+using TaskManagement.Application.Validators;
 
 var builder = WebApplication.CreateBuilder(args);
 /*

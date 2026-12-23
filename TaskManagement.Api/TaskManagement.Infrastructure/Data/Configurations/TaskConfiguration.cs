@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System.Reflection.Emit;
 using TaskManagement.Domain.Entities;
 
-namespace TaskManagement.Api.Data.Configurations
+namespace TaskManagement.Infrastructure.Data.Configurations
 {
     public class TaskConfiguration: IEntityTypeConfiguration<TaskModel>
     {

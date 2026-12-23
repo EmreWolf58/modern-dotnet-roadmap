@@ -8,7 +8,7 @@ using TaskManagement.Api.ModelBinders;
 using TaskManagement.Api.Responses;
 using Microsoft.AspNetCore.OutputCaching;
 using System.Text.Json;
-using TaskManagement.Api.Data;
+using TaskManagement.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using TaskManagement.Domain.Entities;
 using TaskManagement.Api.Model;

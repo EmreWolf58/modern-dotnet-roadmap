@@ -10,7 +10,7 @@ using TaskManagement.Application.Responses;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.EntityFrameworkCore;
-using TaskManagement.Api.Data;
+using TaskManagement.Infrastructure.Data;
 using AutoMapper.QueryableExtensions;
 using System.Diagnostics; // Stopwatch ile süre ölçmemizi sağlar.
 using TaskManagement.Domain.Services;

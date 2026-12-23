@@ -1,8 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using TaskManagement.Domain.Entities;
-using TaskManagement.Api.Data.Configurations;
 
-namespace TaskManagement.Api.Data
+namespace TaskManagement.Infrastructure.Data
 {
     public class AppDbContext : DbContext // Bizim AppDbContext sınıfımız EF Core'un DbContext sınıfından miras alıyor.
     {

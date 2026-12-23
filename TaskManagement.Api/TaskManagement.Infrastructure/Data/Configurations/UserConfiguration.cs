@@ -4,7 +4,7 @@ using System.Reflection.Emit;
 using TaskManagement.Domain.Entities;
 
 
-namespace TaskManagement.Api.Data.Configurations
+namespace TaskManagement.Infrastructure.Data.Configurations
 {
     public class UserConfiguration: IEntityTypeConfiguration<User>
     {

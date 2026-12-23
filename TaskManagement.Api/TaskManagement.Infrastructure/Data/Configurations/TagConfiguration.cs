@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TaskManagement.Domain.Entities;
 
-namespace TaskManagement.Api.Data.Configurations
+namespace TaskManagement.Infrastructure.Data.Configurations
 {
     public class TagConfiguration: IEntityTypeConfiguration<Tag>
     {
