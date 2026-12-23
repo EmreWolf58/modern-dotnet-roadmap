@@ -20,13 +20,11 @@ using TaskManagement.Api.Events;
 using TaskManagement.Api.Filters;
 using TaskManagement.Api.HealthChecks;
 using TaskManagement.Api.Interfaces;
-using TaskManagement.Application.Mapping;
 using TaskManagement.Api.Middlewares;
 using TaskManagement.Api.Model.JwtSettingsModel;
 using TaskManagement.Api.Responses;
 using TaskManagement.Api.Services;
 using TaskManagement.Api.Settings;
-using TaskManagement.Application.Validators;
 using Microsoft.EntityFrameworkCore;
 using TaskManagement.Api.Data;
 using static System.Net.WebRequestMethods;
@@ -34,6 +32,7 @@ using TaskManagement.Domain.Services;
 using TaskManagement.Application.Interfaces;
 using TaskManagement.Application.DTOs;
 using TaskManagement.Application.Responses;
+using TaskManagement.Application;
 
 var builder = WebApplication.CreateBuilder(args);
 /*
@@ -195,7 +194,7 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
-builder.Services.AddAutoMapper(cfg => { },typeof(TaskMappingProfile));
+builder.Services.AddApplication();
 
 builder.Services.AddAuthorization(options =>
 {
