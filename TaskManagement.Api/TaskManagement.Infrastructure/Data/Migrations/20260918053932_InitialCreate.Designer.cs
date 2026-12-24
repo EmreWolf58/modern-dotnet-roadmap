@@ -9,7 +9,7 @@ using TaskManagement.Infrastructure.Data;
 
 #nullable disable
 
-namespace TaskManagement.Api.Migrations
+namespace TaskManagement.Infrastructure.Data.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     [Migration("20260918053932_InitialCreate")]

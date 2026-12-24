@@ -9,11 +9,11 @@ using TaskManagement.Infrastructure.Data;
 
 #nullable disable
 
-namespace TaskManagement.Api.Migrations
+namespace TaskManagement.Infrastructure.Data.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261210054740_AddTaskRowVersion")]
-    partial class AddTaskRowVersion
+    [Migration("20261224054742_MigrationName")]
+    partial class MigrationName
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -40,7 +40,7 @@ namespace TaskManagement.Api.Migrations
                     b.ToTable("TagTaskModel");
                 });
 
-            modelBuilder.Entity("TaskManagement.Api.Model.Comment", b =>
+            modelBuilder.Entity("TaskManagement.Domain.Entities.Comment", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -66,7 +66,7 @@ namespace TaskManagement.Api.Migrations
                     b.ToTable("Comments", (string)null);
                 });
 
-            modelBuilder.Entity("TaskManagement.Api.Model.Tag", b =>
+            modelBuilder.Entity("TaskManagement.Domain.Entities.Tag", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -87,7 +87,7 @@ namespace TaskManagement.Api.Migrations
                     b.ToTable("Tags", (string)null);
                 });
 
-            modelBuilder.Entity("TaskManagement.Api.Model.TaskModels.TaskModel", b =>
+            modelBuilder.Entity("TaskManagement.Domain.Entities.TaskModel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -163,7 +163,7 @@ namespace TaskManagement.Api.Migrations
                         });
                 });
 
-            modelBuilder.Entity("TaskManagement.Api.Model.User", b =>
+            modelBuilder.Entity("TaskManagement.Domain.Entities.User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -200,7 +200,7 @@ namespace TaskManagement.Api.Migrations
                         });
                 });
 
-            modelBuilder.Entity("TaskManagement.Api.Model.UserProfile", b =>
+            modelBuilder.Entity("TaskManagement.Domain.Entities.UserProfile", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -229,22 +229,22 @@ namespace TaskManagement.Api.Migrations
 
             modelBuilder.Entity("TagTaskModel", b =>
                 {
-                    b.HasOne("TaskManagement.Api.Model.Tag", null)
+                    b.HasOne("TaskManagement.Domain.Entities.Tag", null)
                         .WithMany()
                         .HasForeignKey("TagsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("TaskManagement.Api.Model.TaskModels.TaskModel", null)
+                    b.HasOne("TaskManagement.Domain.Entities.TaskModel", null)
                         .WithMany()
                         .HasForeignKey("TasksId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("TaskManagement.Api.Model.Comment", b =>
+            modelBuilder.Entity("TaskManagement.Domain.Entities.Comment", b =>
                 {
-                    b.HasOne("TaskManagement.Api.Model.TaskModels.TaskModel", "Task")
+                    b.HasOne("TaskManagement.Domain.Entities.TaskModel", "Task")
                         .WithMany("Comments")
                         .HasForeignKey("TaskId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -253,9 +253,9 @@ namespace TaskManagement.Api.Migrations
                     b.Navigation("Task");
                 });
 
-            modelBuilder.Entity("TaskManagement.Api.Model.TaskModels.TaskModel", b =>
+            modelBuilder.Entity("TaskManagement.Domain.Entities.TaskModel", b =>
                 {
-                    b.HasOne("TaskManagement.Api.Model.User", "User")
+                    b.HasOne("TaskManagement.Domain.Entities.User", "User")
                         .WithMany("Tasks")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -264,23 +264,23 @@ namespace TaskManagement.Api.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("TaskManagement.Api.Model.UserProfile", b =>
+            modelBuilder.Entity("TaskManagement.Domain.Entities.UserProfile", b =>
                 {
-                    b.HasOne("TaskManagement.Api.Model.User", "User")
+                    b.HasOne("TaskManagement.Domain.Entities.User", "User")
                         .WithOne("Profile")
-                        .HasForeignKey("TaskManagement.Api.Model.UserProfile", "UserId")
+                        .HasForeignKey("TaskManagement.Domain.Entities.UserProfile", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("TaskManagement.Api.Model.TaskModels.TaskModel", b =>
+            modelBuilder.Entity("TaskManagement.Domain.Entities.TaskModel", b =>
                 {
                     b.Navigation("Comments");
                 });
 
-            modelBuilder.Entity("TaskManagement.Api.Model.User", b =>
+            modelBuilder.Entity("TaskManagement.Domain.Entities.User", b =>
                 {
                     b.Navigation("Profile");
 

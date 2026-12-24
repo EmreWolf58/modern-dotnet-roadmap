@@ -9,11 +9,11 @@ using TaskManagement.Infrastructure.Data;
 
 #nullable disable
 
-namespace TaskManagement.Api.Migrations
+namespace TaskManagement.Infrastructure.Data.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260921051607_AddTaskPriority")]
-    partial class AddTaskPriority
+    [Migration("20260922053207_UpdateInitialTaskSeed")]
+    partial class UpdateInitialTaskSeed
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -59,6 +59,28 @@ namespace TaskManagement.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Tasks");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedDate = new DateTime(2026, 9, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Learn Entity Framework Core basics",
+                            IsCompleted = false,
+                            IsDeleted = false,
+                            Priority = 1,
+                            Title = "Master EF Core"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedDate = new DateTime(2026, 9, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Practice EF Core migrations",
+                            IsCompleted = false,
+                            IsDeleted = false,
+                            Priority = 2,
+                            Title = "Learn Migrations"
+                        });
                 });
 #pragma warning restore 612, 618
         }

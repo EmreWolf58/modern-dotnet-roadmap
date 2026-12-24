@@ -9,11 +9,11 @@ using TaskManagement.Infrastructure.Data;
 
 #nullable disable
 
-namespace TaskManagement.Api.Migrations
+namespace TaskManagement.Infrastructure.Data.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260923053753_AddUserTaskRelationship")]
-    partial class AddUserTaskRelationship
+    [Migration("20260922052850_SeedInitialTasks")]
+    partial class SeedInitialTasks
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,7 +25,7 @@ namespace TaskManagement.Api.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("TaskManagement.Api.Model.TaskModels.TaskModel", b =>
+            modelBuilder.Entity("TaskManagement.Api.Model.TaskModel.TaskModel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -56,12 +56,7 @@ namespace TaskManagement.Api.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
-
-                    b.HasIndex("UserId");
 
                     b.ToTable("Tasks");
 
@@ -74,8 +69,7 @@ namespace TaskManagement.Api.Migrations
                             IsCompleted = false,
                             IsDeleted = false,
                             Priority = 1,
-                            Title = "Master EF Core",
-                            UserId = 1
+                            Title = "Learn EF Core"
                         },
                         new
                         {
@@ -85,54 +79,8 @@ namespace TaskManagement.Api.Migrations
                             IsCompleted = false,
                             IsDeleted = false,
                             Priority = 2,
-                            Title = "Learn Migrations",
-                            UserId = 1
+                            Title = "Learn Migrations"
                         });
-                });
-
-            modelBuilder.Entity("TaskManagement.Api.Model.User", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Username")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Users");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Email = "admin@taskmanagement.com",
-                            Username = "admin"
-                        });
-                });
-
-            modelBuilder.Entity("TaskManagement.Api.Model.TaskModels.TaskModel", b =>
-                {
-                    b.HasOne("TaskManagement.Api.Model.User", "User")
-                        .WithMany("Tasks")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("TaskManagement.Api.Model.User", b =>
-                {
-                    b.Navigation("Tasks");
                 });
 #pragma warning restore 612, 618
         }

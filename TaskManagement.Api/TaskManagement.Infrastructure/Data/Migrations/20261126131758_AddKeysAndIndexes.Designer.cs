@@ -9,7 +9,8 @@ using TaskManagement.Infrastructure.Data;
 
 #nullable disable
 
-namespace TaskManagement.Api.Migrations
+namespace TaskManagement.Infrastructure.Data.Migrations
+
 {
     [DbContext(typeof(AppDbContext))]
     [Migration("20261126131758_AddKeysAndIndexes")]

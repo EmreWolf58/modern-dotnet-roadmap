@@ -2,28 +2,27 @@
 
 #nullable disable
 
-namespace TaskManagement.Api.Migrations
+namespace TaskManagement.Infrastructure.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class AddTaskRowVersion : Migration
+    public partial class AddTaskPriority : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<byte[]>(
-                name: "RowVersion",
+            migrationBuilder.AddColumn<int>(
+                name: "Priority",
                 table: "Tasks",
-                type: "rowversion",
-                rowVersion: true,
+                type: "int",
                 nullable: false,
-                defaultValue: new byte[0]);
+                defaultValue: 0);
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(
-                name: "RowVersion",
+                name: "Priority",
                 table: "Tasks");
         }
     }
