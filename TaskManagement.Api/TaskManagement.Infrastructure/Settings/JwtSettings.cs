@@ -1,4 +1,4 @@
-﻿namespace TaskManagement.Api.Model.JwtSettingsModel
+﻿namespace TaskManagement.Infrastructure.Settings
 {
     public class JwtSettings
     {

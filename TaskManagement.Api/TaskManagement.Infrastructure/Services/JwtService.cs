@@ -3,13 +3,10 @@ using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using TaskManagement.Api.Interfaces;
-using TaskManagement.Api.Model.JwtSettingsModel;
 using TaskManagement.Application.Interfaces;
-using TaskManagement.Application.DTOs;
-using TaskManagement.Application.Responses;
+using TaskManagement.Infrastructure.Settings;
 
-namespace TaskManagement.Api.Services
+namespace TaskManagement.Infrastructure.Services
 {
     public class JwtService: IJwtService
     {
