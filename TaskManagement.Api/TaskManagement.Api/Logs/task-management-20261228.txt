@@ -1,0 +1,79 @@
+[2026-12-28 10:02:42 INF] TaskManagement.Api.BackgroundServices.ApplicationLifetimeHostedService - ApplicationLifetimeHostedService başladı.
+[2026-12-28 10:02:42 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - TaskBackgroundService çalışmaya başladı.
+[2026-12-28 10:02:43 INF] Microsoft.Hosting.Lifetime - Now listening on: https://localhost:7214
+[2026-12-28 10:02:43 INF] Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5218
+[2026-12-28 10:02:43 INF] Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+[2026-12-28 10:02:43 INF] Microsoft.Hosting.Lifetime - Hosting environment: Development
+[2026-12-28 10:02:43 INF] Microsoft.Hosting.Lifetime - Content root path: C:\GitCode\modern-dotnet-roadmap\TaskManagement.Api\TaskManagement.Api
+[2026-12-28 10:02:47 WRN] LuckyPennySoftware.AutoMapper.License - You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+[2026-12-28 10:02:48 INF] TaskManagement.Api.Services.TaskService - CACHE MISS: tasks___id_False_1_10_False
+[2026-12-28 10:02:48 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:02:52 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:02:52 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:02:57 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:02:57 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:03:02 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:03:02 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:03:07 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:03:07 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:03:12 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:03:12 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:03:17 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:03:17 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:03:22 INF] TaskManagement.Api.Services.TaskService - CACHE MISS: tasks___id_False_1_10_False
+[2026-12-28 10:03:22 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:03:27 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:03:27 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:03:32 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:03:32 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:03:37 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:03:37 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:03:42 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:03:42 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:03:47 INF] TaskManagement.Api.Filters.ActionLoggingFilter - Action başladı: Tasks/GetAll
+[2026-12-28 10:03:47 INF] TaskManagement.Api.Filters.FirstActionFilter - FIRST FILTER - BEFORE
+[2026-12-28 10:03:47 INF] TaskManagement.Api.Filters.SecondActionFilter - SECOND FILTER - BEFORE
+[2026-12-28 10:03:47 INF] TaskManagement.Api.Controllers.TasksController - Task listesi istendi. Page: 1, PageSize: 10, Search: null, Completed: null, SortBy: id, Descending: false, IncludeDeleted: false
+[2026-12-28 10:03:47 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:03:47 INF] TaskManagement.Api.Controllers.TasksController - 10 adet task listelendi. Filtreye uyan toplam task: 22
+[2026-12-28 10:03:47 INF] TaskManagement.Api.Filters.SecondActionFilter - SECOND FILTER - AFTER
+[2026-12-28 10:03:47 INF] TaskManagement.Api.Filters.FirstActionFilter - FIRST FILTER - AFTER
+[2026-12-28 10:03:47 INF] TaskManagement.Api.Filters.ActionLoggingFilter - Action tamamlandı: Tasks/GetAll
+[2026-12-28 10:03:47 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:03:47 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:03:52 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:03:52 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:03:57 INF] TaskManagement.Api.Services.TaskService - CACHE MISS: tasks___id_False_1_10_False
+[2026-12-28 10:03:57 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:04:02 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:04:02 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:04:07 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:04:07 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:04:12 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:04:12 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:04:17 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:04:17 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:04:17 INF] TaskManagement.Api.Filters.ActionLoggingFilter - Action başladı: Tasks/Create
+[2026-12-28 10:04:17 INF] TaskManagement.Api.Controllers.TasksController - Yeni task oluşturma isteği geldi. Title: deneme28
+[2026-12-28 10:04:24 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:04:24 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:04:24 INF] TaskManagement.Api.Services.TaskService - TASK CACHE INVALIDATED: Memory + Output
+[2026-12-28 10:04:24 INF] TaskManagement.Api.Events.TaskEventSubscriber - Event Yakalandı. Yeni task oluşturuldu: deneme28
+[2026-12-28 10:04:24 INF] TaskManagement.Api.Controllers.TasksController - Yeni task oluşturuldu. TaskId: 1035
+[2026-12-28 10:04:24 INF] TaskManagement.Api.Filters.ActionLoggingFilter - Action tamamlandı: Tasks/Create
+[2026-12-28 10:04:27 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:04:27 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 22
+[2026-12-28 10:04:32 INF] TaskManagement.Api.Services.TaskService - CACHE MISS: tasks___id_False_1_10_False
+[2026-12-28 10:04:32 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 23
+[2026-12-28 10:04:37 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:04:37 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 23
+[2026-12-28 10:04:42 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:04:42 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 23
+[2026-12-28 10:04:47 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:04:47 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 23
+[2026-12-28 10:04:52 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:04:52 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 23
+[2026-12-28 10:04:57 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:04:57 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 23
+[2026-12-28 10:05:02 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-28 10:05:02 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 23

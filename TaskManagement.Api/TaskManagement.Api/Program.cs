@@ -1,6 +1,5 @@
 using Asp.Versioning;
 using AutoMapper;
-using FluentValidation;
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
@@ -21,13 +20,11 @@ using TaskManagement.Api.Filters;
 using TaskManagement.Api.HealthChecks;
 using TaskManagement.Api.Interfaces;
 using TaskManagement.Api.Middlewares;
-using TaskManagement.Infrastructure.Services;
 using TaskManagement.Infrastructure.Settings;
 using TaskManagement.Api.Responses;
 using TaskManagement.Api.Services;
 using TaskManagement.Api.Settings;
-using Microsoft.EntityFrameworkCore;
-using TaskManagement.Infrastructure.Data;
+using TaskManagement.Infrastructure;
 using static System.Net.WebRequestMethods;
 using TaskManagement.Domain.Services;
 using TaskManagement.Application.Interfaces;
@@ -111,9 +108,6 @@ ApplicationSettings
 sonra bunu ApplicationSettings.cs içine dolduruyo yani jsonu class a döndürüyor.
  */
 
-builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt")); // bu kod ne yapar: şunu buluyor. JwtSettings { } sonra bunu JwtSettings.cs içine dolduruyo yani jsonu class a döndürüyor.
-builder.Services.AddScoped<IJwtService, JwtService>(); // “Biri benden IJwtService isterse, ona JwtService ver. Burada Scoped kullanabiliriz. Servis her HTTP isteği için bir kez oluşturulur.
-
 //Gelen token Issuer doğru mu? Audience doğru mu? İmza doğru mu? Süresi dolmuş mu? Hepsi doğruysa Kullanıcı sisteme giriş yapmış.
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -140,9 +134,6 @@ builder.Services
             ClockSkew = TimeSpan.Zero
         };
     });
-
-builder.Services.AddValidatorsFromAssemblyContaining<CreateTaskDtoValidator>();
-builder.Services.AddValidatorsFromAssemblyContaining<UpdateTaskDtoValidator>();
 
 builder.Services.AddScoped<TaskAssignmentService>();
 
@@ -196,7 +187,12 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
+// Application katmanı servis kayıtları.
 builder.Services.AddApplication();
+
+// Infrastructure katmanı servis kayıtları.
+builder.Services.AddInfrastructure(builder.Configuration);
+
 
 builder.Services.AddAuthorization(options =>
 {
@@ -379,31 +375,6 @@ builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 //builder.Services.AddHttpClient();
 
 //builder.Services.AddScoped<IExternalTodoService, ExternalTodoService>();
-
-//named http client JsonPlaceholder isimli bir client oluşturuyoruz
-builder.Services.AddHttpClient("JsonPlaceholder", client =>
-{
-    client.BaseAddress = new Uri("https://jsonplaceholder.typicode.com/");
-});// artık url i heryerde yazmamıza gerek yok. sadece client.GetAsync("todos/1") gibi kullanabiliriz.
-
-//typed client 
-builder.Services.AddHttpClient<IExternalTodoService, ExternalTodoService>(client =>
-{
-    client.BaseAddress = new Uri("https://jsonplaceholder.typicode.com/");
-    client.DefaultRequestHeaders.Add("Accept","application/json");
-    client.Timeout = TimeSpan.FromSeconds(1); //5 saniyeyi aşarsa timeout olur. yani 5 saniyeden uzun sürerse hata döndürür.
-});
-
-//connection DI
-builder.Services.AddDbContext<AppDbContext>(options => //AppDbContext'i ASP.NET Core'un Dependency Injection container'ına kaydeder.
-{
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection"),
-        sqlOptions =>
-        {
-            sqlOptions.MigrationsAssembly(typeof(AppDbContext).Assembly.GetName().Name);
-        });
-});
 
 var app = builder.Build();
 //uygulamayı oluşturur.
