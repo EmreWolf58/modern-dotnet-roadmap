@@ -5,14 +5,13 @@ using TaskManagement.Application.Interfaces;
 using TaskManagement.Infrastructure.Data;
 using TaskManagement.Infrastructure.Services;
 using TaskManagement.Infrastructure.Settings;
+using TaskManagement.Infrastructure.Repositories;
 
 namespace TaskManagement.Infrastructure
 {
     public static class DependencyInjection
     {
-        public static IServiceCollection AddInfrastructure(
-            this IServiceCollection services,
-            IConfiguration configuration)
+        public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
         {
             // EF Core ve SQL Server bağlantısı.
             services.AddDbContext<AppDbContext>(options =>
@@ -58,7 +57,11 @@ namespace TaskManagement.Infrastructure
                     );
 
                     client.Timeout = TimeSpan.FromSeconds(1);
-                });
+            });
+
+            services.AddScoped(
+                typeof(IGenericRepository<>),
+                typeof(GenericRepository<>));
 
             return services;
         }
