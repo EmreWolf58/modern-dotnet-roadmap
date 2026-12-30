@@ -67,6 +67,9 @@ namespace TaskManagement.Infrastructure
             services.AddScoped<ITaskRepository, TaskRepository>();
             services.AddScoped<IUserRepository, UserRepository>();
 
+            // Unit of Work kaydı.
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
+
             return services;
         }
     }

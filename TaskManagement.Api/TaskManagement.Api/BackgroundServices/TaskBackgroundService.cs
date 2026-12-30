@@ -27,7 +27,7 @@ namespace TaskManagement.Api.BackgroundServices
                 using var timer = new PeriodicTimer(TimeSpan.FromSeconds(5));
                 while (await timer.WaitForNextTickAsync(stoppingToken))
                 {
-                    using var scope = _scopeFactory.CreateScope(); //scope oluşturduk. scope sayesinde bağımlılıkları yönetebiliyoruz. scope'u using ile sarmaladık ki işimiz bittiğinde dispose edilsin
+                    await using var scope = _scopeFactory.CreateAsyncScope(); //scope oluşturduk. scope sayesinde bağımlılıkları yönetebiliyoruz. scope'u using ile sarmaladık ki işimiz bittiğinde dispose edilsin
                     var taskService = scope.ServiceProvider.GetRequiredService<ITaskService>();
                     var query = new TaskQuery();
 

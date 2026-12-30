@@ -49,8 +49,9 @@ namespace TaskManagement.Api.Services
 
         private readonly ITaskRepository _taskRepository;
         private readonly IUserRepository _userRepository;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public TaskService(IOptions<ApplicationSettings> settings, IMapper mapper, TaskEventPublisher taskEventPublisher, IMemoryCache memoryCache, ILogger<TaskService> logger, IOutputCacheStore outputCacheStore, AppDbContext context, ICurrentUserService currentUserService, TaskAssignmentService taskAssignmentService, ITaskRepository taskRepository, IUserRepository userRepository)
+        public TaskService(IOptions<ApplicationSettings> settings, IMapper mapper, TaskEventPublisher taskEventPublisher, IMemoryCache memoryCache, ILogger<TaskService> logger, IOutputCacheStore outputCacheStore, AppDbContext context, ICurrentUserService currentUserService, TaskAssignmentService taskAssignmentService, ITaskRepository taskRepository, IUserRepository userRepository, IUnitOfWork unitOfWork)
         {
             _settings = settings.Value;
             _mapper = mapper;
@@ -64,6 +65,7 @@ namespace TaskManagement.Api.Services
 
             _taskRepository = taskRepository;
             _userRepository = userRepository;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task<PagedResponse<TaskDto>> GetAllAsync (TaskQuery query)
@@ -189,7 +191,7 @@ namespace TaskManagement.Api.Services
             //// Repository üzerinden yeni görev ekler.
             await _taskRepository.AddAsync(task, cancellationToken);
 
-            await _context.SaveChangesAsync(cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             await ClearTaskCacheAsync(cancellationToken); // Yeni bir task oluşturulduğunda cache'i temizle
 
@@ -206,7 +208,7 @@ namespace TaskManagement.Api.Services
                 return null;
 
             _mapper.Map(updateTaskDto, task);
-            await _context.SaveChangesAsync(cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
             await ClearTaskCacheAsync(cancellationToken); // Task güncellendiğinde cache'i Stemizle
             return _mapper.Map<TaskDto>(task);
         }
@@ -222,7 +224,7 @@ namespace TaskManagement.Api.Services
             task.IsDeleted = true;
             task.DeletedDate = DateTime.Now;
 
-            await _context.SaveChangesAsync(cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
             await ClearTaskCacheAsync(cancellationToken); // Task silindiğinde cache'i temizle
             return true;
         }
@@ -849,41 +851,46 @@ namespace TaskManagement.Api.Services
         // Hafta 8 - Gün 1: Explicit Transaction örneği.
         public async Task<object> TransactionExp(int userId, bool simulateError)
         {
-            // Kullanıcının var olup olmadığını kontrol eder.
-            var userExist = await _userRepository.ExistsAsync(userId);
+            // Kullanıcının varlığını kontrol eder.
+            var userExist =
+                await _userRepository.ExistsAsync(userId);
 
             if (!userExist)
             {
-                return new { Success = false, Message = "Kullanıcı bulunamadı" };
+                return new
+                {
+                    Success = false,
+                    Message = "Kullanıcı bulunamadı"
+                };
             }
 
-            // Manuel transaction başlatır.
-            await using var transaction = await _context.Database.BeginTransactionAsync();
+            // Unit of Work üzerinden transaction başlatır.
+            await _unitOfWork.BeginTransactionAsync();
 
             try
             {
-                // Yeni görev oluşturur.
-                // Yeni görev oluşturur.
                 var task = new TaskModel
                 {
                     Description = "Transaction öğreniyorum.",
                     CreatedDate = DateTime.Now
                 };
-                task.AssingTo(userId);
 
+                task.AssingTo(userId);
                 task.ChangeTitle("Transaction Test");
                 task.ReOpen();
 
-                _context.Tasks.Add(task);// Görevi eklenmek üzere işaretler.
-                await _context.SaveChangesAsync();// Görevi veritabanına gönderir.
+                // Repository üzerinden görev ekler.
+                await _taskRepository.AddAsync(task);
 
-                // Rollback işlemini test etmek için bilinçli hata oluşturur.
+                await _unitOfWork.SaveChangesAsync();
+
+                // Rollback işlemini test eder.
                 if (simulateError)
                 {
-                    throw new InvalidOperationException("Test amaçlı hata");
+                    throw new InvalidOperationException(
+                        "Test amaçlı hata");
                 }
 
-                // Oluşturulan göreve yorum ekler.
                 var comment = new Comment
                 {
                     TaskId = task.Id,
@@ -891,9 +898,13 @@ namespace TaskManagement.Api.Services
                     CreatedDate = DateTime.Now
                 };
 
-                _context.Comments.Add(comment);// Yorumu eklenmek üzere işaretler.
-                await _context.SaveChangesAsync(); // Yorumu veritabanına gönderir.
-                await transaction.CommitAsync(); // Bütün işlemleri kalıcı hale getirir.
+                // Yorum ekleme işlemi.
+                _context.Comments.Add(comment);
+
+                await _unitOfWork.SaveChangesAsync();
+
+                // Transaction işlemlerini onaylar.
+                await _unitOfWork.CommitTransactionAsync();
 
                 return new
                 {
@@ -905,10 +916,10 @@ namespace TaskManagement.Api.Services
             }
             catch (Exception ex)
             {
+                // Transaction işlemlerini geri alır.
+                await _unitOfWork.RollbackTransactionAsync();
 
-                await transaction.RollbackAsync();
-                _context.ChangeTracker.Clear();
-                _logger.LogError(ex, "Transaction başarısız."); // Hatayı loglar.
+                _logger.LogError(ex, "Transaction başarısız.");
 
                 return new
                 {
@@ -1161,7 +1172,7 @@ namespace TaskManagement.Api.Services
             // Atama işlemini Domain Service üzerinden gerçekleştirir.
             _taskAssignmentService.Assign(task, user, activatedTaskCount);
 
-            await _context.SaveChangesAsync(cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return true;
         }

@@ -1,0 +1,91 @@
+[2026-12-30 09:35:25 INF] TaskManagement.Api.BackgroundServices.ApplicationLifetimeHostedService - ApplicationLifetimeHostedService başladı.
+[2026-12-30 09:35:25 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - TaskBackgroundService çalışmaya başladı.
+[2026-12-30 09:35:25 INF] Microsoft.Hosting.Lifetime - Now listening on: https://localhost:7214
+[2026-12-30 09:35:25 INF] Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5218
+[2026-12-30 09:35:25 INF] Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+[2026-12-30 09:35:25 INF] Microsoft.Hosting.Lifetime - Hosting environment: Development
+[2026-12-30 09:35:25 INF] Microsoft.Hosting.Lifetime - Content root path: C:\GitCode\modern-dotnet-roadmap\TaskManagement.Api\TaskManagement.Api
+[2026-12-30 09:35:30 WRN] LuckyPennySoftware.AutoMapper.License - You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+[2026-12-30 09:35:31 INF] TaskManagement.Api.Services.TaskService - CACHE MISS: tasks___id_False_1_10_False
+[2026-12-30 09:35:31 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 23
+[2026-12-30 09:35:48 ERR] Microsoft.Extensions.Hosting.Internal.Host - BackgroundService failed
+System.InvalidOperationException: 'TaskManagement.Infrastructure.Data.UnitOfWork' type only implements IAsyncDisposable. Use DisposeAsync to dispose the container.
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.Dispose()
+   at TaskManagement.Api.BackgroundServices.TaskBackgroundService.ExecuteAsync(CancellationToken stoppingToken) in C:\GitCode\modern-dotnet-roadmap\TaskManagement.Api\TaskManagement.Api\BackgroundServices\TaskBackgroundService.cs:line 37
+   at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
+[2026-12-30 09:35:48 FTL] Microsoft.Extensions.Hosting.Internal.Host - The HostOptions.BackgroundServiceExceptionBehavior is configured to StopHost. A BackgroundService has thrown an unhandled exception, and the IHost instance is stopping. To avoid this behavior, configure this to Ignore; however the BackgroundService will not be restarted.
+System.InvalidOperationException: 'TaskManagement.Infrastructure.Data.UnitOfWork' type only implements IAsyncDisposable. Use DisposeAsync to dispose the container.
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.Dispose()
+   at TaskManagement.Api.BackgroundServices.TaskBackgroundService.ExecuteAsync(CancellationToken stoppingToken) in C:\GitCode\modern-dotnet-roadmap\TaskManagement.Api\TaskManagement.Api\BackgroundServices\TaskBackgroundService.cs:line 37
+   at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
+[2026-12-30 09:35:48 INF] Microsoft.Hosting.Lifetime - Application is shutting down...
+[2026-12-30 09:35:48 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - TaskBackgroundService kapanıyor.
+[2026-12-30 09:35:48 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - TaskBackgroundService kapandı.
+[2026-12-30 09:35:48 INF] TaskManagement.Api.BackgroundServices.ApplicationLifetimeHostedService - ApplicationLifetimeHostedService duruyor.
+[2026-12-30 09:35:53 INF] TaskManagement.Api.BackgroundServices.ApplicationLifetimeHostedService - ApplicationLifetimeHostedService başladı.
+[2026-12-30 09:35:53 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - TaskBackgroundService çalışmaya başladı.
+[2026-12-30 09:35:54 INF] Microsoft.Hosting.Lifetime - Now listening on: https://localhost:7214
+[2026-12-30 09:35:54 INF] Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5218
+[2026-12-30 09:35:54 INF] Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+[2026-12-30 09:35:54 INF] Microsoft.Hosting.Lifetime - Hosting environment: Development
+[2026-12-30 09:35:54 INF] Microsoft.Hosting.Lifetime - Content root path: C:\GitCode\modern-dotnet-roadmap\TaskManagement.Api\TaskManagement.Api
+[2026-12-30 09:35:58 WRN] LuckyPennySoftware.AutoMapper.License - You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+[2026-12-30 09:35:59 INF] TaskManagement.Api.Services.TaskService - CACHE MISS: tasks___id_False_1_10_False
+[2026-12-30 09:35:59 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 23
+[2026-12-30 09:37:19 INF] TaskManagement.Api.BackgroundServices.ApplicationLifetimeHostedService - ApplicationLifetimeHostedService başladı.
+[2026-12-30 09:37:19 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - TaskBackgroundService çalışmaya başladı.
+[2026-12-30 09:37:20 INF] Microsoft.Hosting.Lifetime - Now listening on: https://localhost:7214
+[2026-12-30 09:37:20 INF] Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5218
+[2026-12-30 09:37:20 INF] Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+[2026-12-30 09:37:20 INF] Microsoft.Hosting.Lifetime - Hosting environment: Development
+[2026-12-30 09:37:20 INF] Microsoft.Hosting.Lifetime - Content root path: C:\GitCode\modern-dotnet-roadmap\TaskManagement.Api\TaskManagement.Api
+[2026-12-30 09:37:24 WRN] LuckyPennySoftware.AutoMapper.License - You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+[2026-12-30 09:37:25 INF] TaskManagement.Api.Services.TaskService - CACHE MISS: tasks___id_False_1_10_False
+[2026-12-30 09:37:25 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 23
+[2026-12-30 09:37:29 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-30 09:37:29 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 23
+[2026-12-30 09:37:34 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-30 09:37:34 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 23
+[2026-12-30 09:37:39 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-30 09:37:39 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 23
+[2026-12-30 09:37:44 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-30 09:37:44 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 23
+[2026-12-30 09:37:48 INF] TaskManagement.Api.Filters.ActionLoggingFilter - Action başladı: Tasks/TransactionExample
+[2026-12-30 09:37:49 INF] TaskManagement.Api.Filters.ActionLoggingFilter - Action tamamlandı: Tasks/TransactionExample
+[2026-12-30 09:37:49 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-30 09:37:49 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 23
+[2026-12-30 09:37:54 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-30 09:37:54 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 23
+[2026-12-30 09:37:59 INF] TaskManagement.Api.Services.TaskService - CACHE MISS: tasks___id_False_1_10_False
+[2026-12-30 09:37:59 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 24
+[2026-12-30 09:38:00 INF] TaskManagement.Api.Filters.ActionLoggingFilter - Action başladı: Tasks/TransactionExample
+[2026-12-30 09:38:02 ERR] TaskManagement.Api.Services.TaskService - Transaction başarısız.
+System.InvalidOperationException: Test amaçlı hata
+   at TaskManagement.Api.Services.TaskService.TransactionExp(Int32 userId, Boolean simulateError) in C:\GitCode\modern-dotnet-roadmap\TaskManagement.Api\TaskManagement.Api\Services\TaskService.cs:line 890
+[2026-12-30 09:38:02 INF] TaskManagement.Api.Filters.ActionLoggingFilter - Action tamamlandı: Tasks/TransactionExample
+[2026-12-30 09:38:04 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-30 09:38:04 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 24
+[2026-12-30 09:38:09 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-30 09:38:09 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 24
+[2026-12-30 09:38:14 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-30 09:38:14 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 24
+[2026-12-30 09:38:19 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-30 09:38:19 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 24
+[2026-12-30 09:38:24 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-30 09:38:24 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 24
+[2026-12-30 09:38:29 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-30 09:38:29 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 24
+[2026-12-30 09:38:34 INF] TaskManagement.Api.Services.TaskService - CACHE MISS: tasks___id_False_1_10_False
+[2026-12-30 09:38:34 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 24
+[2026-12-30 09:38:39 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-30 09:38:39 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 24
+[2026-12-30 09:38:44 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-30 09:38:44 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 24
+[2026-12-30 09:38:49 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-30 09:38:49 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 24
+[2026-12-30 09:38:54 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-30 09:38:54 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 24
+[2026-12-30 09:38:59 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-30 09:38:59 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 24
+[2026-12-30 09:39:04 INF] TaskManagement.Api.Services.TaskService - CACHE HIT: tasks___id_False_1_10_False
+[2026-12-30 09:39:04 INF] TaskManagement.Api.BackgroundServices.TaskBackgroundService - Background Service task kontrolü yaptı. Task sayısı: 24
