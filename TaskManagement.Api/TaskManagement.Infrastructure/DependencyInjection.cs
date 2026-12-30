@@ -63,6 +63,10 @@ namespace TaskManagement.Infrastructure
                 typeof(IGenericRepository<>),
                 typeof(GenericRepository<>));
 
+            // Specific Repository kayıtları.
+            services.AddScoped<ITaskRepository, TaskRepository>();
+            services.AddScoped<IUserRepository, UserRepository>();
+
             return services;
         }
     }

@@ -47,7 +47,10 @@ namespace TaskManagement.Api.Services
                 .FirstOrDefault(x => x.Id == id && !x.IsDeleted)
             ); //Nasıl kullanılır? : var task = await _compiledGetTaskByIdAsync(_context, 1);
 
-        public TaskService(IOptions<ApplicationSettings> settings, IMapper mapper, TaskEventPublisher taskEventPublisher, IMemoryCache memoryCache, ILogger<TaskService> logger, IOutputCacheStore outputCacheStore, AppDbContext context, ICurrentUserService currentUserService, TaskAssignmentService taskAssignmentService)
+        private readonly ITaskRepository _taskRepository;
+        private readonly IUserRepository _userRepository;
+
+        public TaskService(IOptions<ApplicationSettings> settings, IMapper mapper, TaskEventPublisher taskEventPublisher, IMemoryCache memoryCache, ILogger<TaskService> logger, IOutputCacheStore outputCacheStore, AppDbContext context, ICurrentUserService currentUserService, TaskAssignmentService taskAssignmentService, ITaskRepository taskRepository, IUserRepository userRepository)
         {
             _settings = settings.Value;
             _mapper = mapper;
@@ -58,6 +61,9 @@ namespace TaskManagement.Api.Services
             _context = context;
             _currentUserService = currentUserService;
             _taskAssignmentService = taskAssignmentService;
+
+            _taskRepository = taskRepository;
+            _userRepository = userRepository;
         }
 
         public async Task<PagedResponse<TaskDto>> GetAllAsync (TaskQuery query)
@@ -163,9 +169,7 @@ namespace TaskManagement.Api.Services
 
         public async Task<TaskDto?> GetByIdAsync(int id)
         {
-            var task = await _context.Tasks
-                .AsNoTracking()
-                .FirstOrDefaultAsync(task => task.Id == id && !task.IsDeleted);
+            var task = await _taskRepository.GetActiveByIdAsync(id);
 
             if (task is null)
             {
@@ -182,9 +186,10 @@ namespace TaskManagement.Api.Services
             task.CreatedDate = DateTime.Now;
             task.AssingTo(_currentUserService.UserId);
 
-            await _context.Tasks.AddAsync(task,cancellationToken);
+            //// Repository üzerinden yeni görev ekler.
+            await _taskRepository.AddAsync(task, cancellationToken);
 
-            await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync(cancellationToken);
 
             await ClearTaskCacheAsync(cancellationToken); // Yeni bir task oluşturulduğunda cache'i temizle
 
@@ -195,7 +200,7 @@ namespace TaskManagement.Api.Services
 
         public async Task<TaskDto?> UpdateAsync(int id, UpdateTaskDto updateTaskDto, CancellationToken cancellationToken = default)
         {
-            var task = await _context.Tasks.FirstOrDefaultAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
+            var task = await _taskRepository.GetActiveByIdAsync(id, tracking: true, cancellationToken: cancellationToken);
 
             if (task is null)
                 return null;
@@ -208,13 +213,15 @@ namespace TaskManagement.Api.Services
 
         public async Task<bool> DeleteAsync (int id, CancellationToken cancellationToken = default)
         {
-            var task =await _context.Tasks.FirstOrDefaultAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
+            var task = await _taskRepository.GetActiveByIdAsync(id, tracking: true, cancellationToken: cancellationToken);
 
             if (task is null)
                 return false;
 
+            // Soft Delete işlemi.
             task.IsDeleted = true;
             task.DeletedDate = DateTime.Now;
+
             await _context.SaveChangesAsync(cancellationToken);
             await ClearTaskCacheAsync(cancellationToken); // Task silindiğinde cache'i temizle
             return true;
@@ -843,7 +850,7 @@ namespace TaskManagement.Api.Services
         public async Task<object> TransactionExp(int userId, bool simulateError)
         {
             // Kullanıcının var olup olmadığını kontrol eder.
-            var userExist = await _context.Users.AnyAsync(x => x.Id == userId);
+            var userExist = await _userRepository.ExistsAsync(userId);
 
             if (!userExist)
             {
@@ -1031,8 +1038,7 @@ namespace TaskManagement.Api.Services
                 case 1:
 
                     // Kullanıcının var olup olmadığını kontrol eder.
-                    var userExists = await _context.Users
-                        .AnyAsync(x => x.Id == id);
+                    var userExists = await _userRepository.ExistsAsync(id);
 
                     if (!userExists)
                     {
@@ -1135,15 +1141,14 @@ namespace TaskManagement.Api.Services
         // Mevcut görevi başka bir kullanıcıya atar.
         public async Task<bool> AssignTaskAsync(int taskId, int userId, CancellationToken cancellationToken = default)
         {
-            var task = await _context.Tasks
-                .FirstOrDefaultAsync(x => x.Id == taskId, cancellationToken);
+            var task = await _taskRepository.GetByIdAsync(taskId, cancellationToken);
 
             if (task == null)
             {
                 return false;
             }
 
-            var user = await _context.Users.FirstOrDefaultAsync(x => x.Id == userId, cancellationToken);
+            var user = await _userRepository.GetByIdAsync(userId, cancellationToken);
 
             if(user == null)
             {
@@ -1151,10 +1156,7 @@ namespace TaskManagement.Api.Services
             }
 
             // Kullanıcının tamamlanmamış görevlerini sayar.
-            var activatedTaskCount = await _context.Tasks
-                .CountAsync(x => x.UserId == userId &&
-                !x.IsCompleted &&
-                !x.IsDeleted, cancellationToken);
+            var activatedTaskCount = await _taskRepository.CountActiveByUserIdAsync(userId, cancellationToken);
 
             // Atama işlemini Domain Service üzerinden gerçekleştirir.
             _taskAssignmentService.Assign(task, user, activatedTaskCount);
